@@ -1,0 +1,16 @@
+ASSET SOURCE / RIGHTS INVENTORY
+
+Original bundle set
+- Source file: optionalpetres.zip (provided by the user in this conversation)
+- Extracted content: 24 pet-skin bundles, 27 pet-action bundles, 2 shared bundles
+- Source owner/rightsholder: not independently established from the archive metadata
+- License: no license text or permission notice was included in the archive
+- Permission to redistribute publicly: not established
+- Handling: preserved byte-for-byte in this repository-ready build for the user's project; keep the repository private unless redistribution rights are confirmed
+
+Cat/Ocelot preview derivatives
+- Source: Cat/Ocelot skin bundle, companion resource data, Cat pet-action bundle, and referenced VFX prefabs from the same user-provided archive
+- Derived files: GLB, decoded PNG texture, source metadata JSON, effect configuration JSON
+- Rights follow the source assets; the conversion does not grant additional redistribution rights
+
+The original source file names and byte lengths are preserved in pet-bundles/. No external pet model or texture was substituted.

@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0716">
+  <meta name="description" content="Pet 3D preview and bundle processor">
+  <title>PetMod</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.155.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+:root{--bg:#090611;--panel:rgba(18,13,31,.82);--panel2:rgba(24,17,41,.78);--line:rgba(190,156,255,.15);--line2:rgba(196,166,255,.28);--text:#f5f0ff;--muted:#9e93b6;--soft:#c9bfd9;--purple:#a97aff;--purple2:#7548c8;--cyan:#7bd9e8;--green:#78e0b1;--red:#ff829c;--shadow:0 22px 70px rgba(0,0,0,.36)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 48% -12%,rgba(104,55,173,.26),transparent 40%),radial-gradient(ellipse at 95% 38%,rgba(38,71,126,.11),transparent 32%),var(--bg);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}.ambient{position:fixed;z-index:-1;pointer-events:none;filter:blur(95px);opacity:.2;border-radius:50%}.ambient-a{width:300px;height:300px;background:#6a36b5;top:25%;left:-160px}.ambient-b{width:340px;height:340px;background:#24578a;right:-200px;top:65%}.topbar{height:76px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(186,151,241,.1);background:rgba(9,6,17,.65);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(140deg,rgba(169,122,255,.35),rgba(72,44,112,.1));font:700 24px Rajdhani,sans-serif;color:#fff;box-shadow:0 0 22px rgba(169,122,255,.16)}.brand-copy{display:flex;flex-direction:column;gap:1px}.brand-copy strong{font:700 18px Rajdhani,sans-serif;letter-spacing:1.1px}.brand-copy strong i{font-style:normal;color:var(--purple)}.brand-copy small{font-size:8px;letter-spacing:2px;color:var(--muted)}.topbar-right{display:flex;align-items:center;gap:22px}.status-light,.version{font:600 10px Rajdhani,sans-serif;letter-spacing:1.4px;color:var(--soft)}.status-light{display:flex;align-items:center;gap:7px}.status-light i,.live-chip i{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 9px var(--green)}.version{color:#8b7da6}.shell{width:min(1320px,calc(100% - 36px));margin:0 auto;padding:50px 0 30px}.intro{margin:0 0 30px 4px}.eyebrow,.micro-label{font:700 10px Rajdhani,sans-serif;letter-spacing:2.3px;color:var(--purple);display:flex;align-items:center;gap:8px}.eyebrow span{width:18px;height:1px;background:var(--purple);box-shadow:0 0 8px var(--purple)}h1{font:700 clamp(36px,5.2vw,58px) Rajdhani,sans-serif;letter-spacing:1.3px;line-height:.95;margin:12px 0 10px}h1 em{font-style:normal;background:linear-gradient(110deg,#d2b7ff 0%,#9b6df2 50%,#73cad7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}.intro p{font-size:12px;color:var(--muted);margin:0;letter-spacing:.25px}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,.85fr);gap:16px;align-items:stretch}.panel{background:linear-gradient(150deg,rgba(27,20,44,.91),rgba(13,10,24,.92));border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}.viewer-card{padding:19px;min-width:0}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-heading h2{font:700 19px Rajdhani,sans-serif;letter-spacing:1.1px;margin:4px 0 0}.micro-label{font-size:9px;letter-spacing:1.8px;color:#9182ad}.viewer-tools{display:flex;align-items:center;gap:13px}.live-chip{border:1px solid rgba(120,224,177,.18);background:rgba(120,224,177,.06);border-radius:30px;padding:6px 9px;display:flex;align-items:center;gap:7px;font:700 9px Rajdhani,sans-serif;letter-spacing:1px;color:#a8eaca}.live-chip i{width:5px;height:5px}.icon-button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#cfc1e7;font-size:18px;cursor:pointer;transition:.2s}.icon-button:hover{border-color:var(--line2);color:white;transform:rotate(40deg)}.stage{height:500px;position:relative;overflow:hidden;border-radius:12px;border:1px solid rgba(180,153,226,.13);background:radial-gradient(ellipse at 50% 66%,rgba(85,56,127,.2),transparent 45%),linear-gradient(180deg,#0c0918 0%,#0d0a19 46%,#151127 100%)}.stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0;z-index:1}.stage-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 25%,rgba(5,3,13,.22) 100%)}.stage-overlay-top,.stage-coordinates{position:absolute;left:16px;right:16px;z-index:3;display:flex;justify-content:space-between;pointer-events:none;font:600 8px Rajdhani,sans-serif;letter-spacing:1.7px;color:rgba(202,187,224,.47)}.stage-overlay-top{top:15px}.stage-coordinates{bottom:14px;color:rgba(202,187,224,.4)}.stage-message{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:auto}.stage-message strong{font:700 14px Rajdhani,sans-serif;letter-spacing:1.6px;color:#ddd2f1;margin-top:20px}.stage-message p{font-size:10px;line-height:1.6;color:#9186a6;max-width:255px;margin:7px 16px 15px}.model-symbol{width:66px;height:58px;display:flex;align-items:flex-end;justify-content:center;gap:6px;filter:drop-shadow(0 0 14px rgba(169,122,255,.3))}.model-symbol span{display:block;width:13px;border:1px solid rgba(188,153,255,.72);background:linear-gradient(180deg,rgba(169,122,255,.22),rgba(169,122,255,.025));border-radius:12px}.model-symbol span:nth-child(1){height:34px;transform:skewY(-18deg)}.model-symbol span:nth-child(2){height:54px}.model-symbol span:nth-child(3){height:42px;transform:skewY(18deg)}.ghost-button{border:1px solid rgba(169,122,255,.42);background:rgba(135,90,205,.12);color:#d8c6ff;border-radius:8px;padding:10px 14px;font:700 10px Rajdhani,sans-serif;letter-spacing:1.2px;cursor:pointer;transition:.2s}.ghost-button span{padding-left:9px;color:var(--cyan)}.ghost-button:hover{background:rgba(135,90,205,.24);box-shadow:0 0 22px rgba(169,122,255,.13)}.viewer-footer{display:flex;justify-content:space-between;gap:10px;padding:12px 2px 0;font-size:9px;color:#8f84a4}.viewer-footer span:first-child{display:flex;align-items:center;gap:7px}.dot-purple{width:6px;height:6px;border-radius:50%;background:var(--purple);box-shadow:0 0 8px rgba(169,122,255,.6)}.control-card{padding:20px;display:flex;flex-direction:column}.step-number{font:700 10px Rajdhani,sans-serif;letter-spacing:1.3px;color:#8a7aa3;border:1px solid var(--line);padding:5px 8px;border-radius:6px}.source-box{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid rgba(169,122,255,.2);border-radius:10px;background:linear-gradient(115deg,rgba(169,122,255,.09),rgba(255,255,255,.018));margin:1px 0 20px}.source-icon,.result-file-icon{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font:700 11px Rajdhani,sans-serif;letter-spacing:1px;color:#d9c9ff;background:rgba(169,122,255,.14);border:1px solid rgba(169,122,255,.2)}.source-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.source-copy strong{font-size:10px;font-weight:600}.source-copy small{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:148px}.small-button{border:1px solid var(--line2);background:rgba(169,122,255,.13);color:#d9c9ff;border-radius:7px;padding:8px 9px;font:700 9px Rajdhani,sans-serif;letter-spacing:.9px;cursor:pointer}.small-button:hover{background:rgba(169,122,255,.24)}.field-group{margin-bottom:17px}.field-group label{font:700 11px Rajdhani,sans-serif;letter-spacing:1.35px;display:flex;align-items:center;gap:9px;margin-bottom:8px}.field-index{font:600 9px Inter,sans-serif;color:var(--purple);border:1px solid rgba(169,122,255,.23);border-radius:5px;padding:3px 5px}.select-wrap{position:relative}.select-wrap select{width:100%;height:43px;padding:0 38px 0 12px;appearance:none;background:rgba(8,6,16,.58);border:1px solid rgba(184,157,226,.19);border-radius:8px;color:#eee7fc;font:500 11px Inter,sans-serif;outline:none;cursor:pointer}.select-wrap select:focus{border-color:rgba(169,122,255,.65);box-shadow:0 0 0 3px rgba(169,122,255,.08)}.select-wrap select:disabled{opacity:.5;cursor:not-allowed}.select-wrap option{background:#191329;color:#f5f0ff}.select-arrow{position:absolute;right:13px;top:11px;color:#ae9bd0;pointer-events:none}.field-note{display:block;color:#786d8c;font-size:9px;margin:7px 0 0;line-height:1.5}.selection-summary{border:1px solid rgba(184,157,226,.13);border-radius:9px;background:rgba(4,3,10,.28);padding:11px 12px;margin:1px 0 16px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:9px;color:#837993}.summary-row strong{font-size:9px;font-weight:600;color:#d8d0e5;text-align:right;max-width:56%;overflow-wrap:anywhere}.process-button{position:relative;height:49px;width:100%;border:1px solid rgba(208,180,255,.36);border-radius:9px;background:linear-gradient(100deg,#6e45b6,#9b68ed 56%,#6c7cd1);color:white;display:flex;align-items:center;justify-content:center;gap:12px;font:700 13px Rajdhani,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 9px 28px rgba(101,61,171,.2);transition:.22s}.process-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 13px 34px rgba(101,61,171,.32)}.process-button:disabled{opacity:.43;cursor:not-allowed;filter:saturate(.55)}.process-icon{font-size:15px;color:#d9c8ff}.process-arrow{position:absolute;right:15px;font-size:17px;color:#d9c8ff}.progress-wrap{margin-top:12px}.progress-track{height:4px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden}.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9166d7,#83d2e3);box-shadow:0 0 10px #a97aff;transition:width .2s}.progress-wrap small{display:block;margin-top:7px;font-size:9px;color:#a79ab9}.control-footnote{display:flex;align-items:flex-start;gap:8px;margin-top:auto;padding-top:17px}.control-footnote span{width:14px;height:14px;border:1px solid rgba(123,217,232,.4);border-radius:50%;display:grid;place-items:center;font-size:9px;color:var(--cyan);flex:none}.control-footnote p{margin:0;font-size:9px;line-height:1.55;color:#82778f}.result-card{margin-top:16px;padding:19px 21px}.result-heading{margin-bottom:12px}.result-badge{border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:#8e829f;font:700 9px Rajdhani,sans-serif;letter-spacing:1px}.result-badge.ready{border-color:rgba(120,224,177,.27);background:rgba(120,224,177,.07);color:#9be5c1}.result-content{display:flex;align-items:center;gap:12px;padding:12px 0 15px}.result-info{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}.result-info strong{font-size:11px;font-weight:600}.result-info small{font-size:9px;color:#8e829f}.download-button{border:1px solid rgba(120,224,177,.3);background:rgba(120,224,177,.1);color:#a0e7c5;border-radius:8px;padding:11px 14px;font:700 10px Rajdhani,sans-serif;letter-spacing:1px;cursor:pointer;white-space:nowrap}.download-button span{padding-left:8px}.download-button:hover:not(:disabled){background:rgba(120,224,177,.18)}.download-button:disabled{opacity:.35;cursor:not-allowed}.path-block{display:flex;align-items:center;gap:10px;border:1px solid rgba(184,157,226,.13);background:rgba(5,3,12,.29);border-radius:8px;padding:10px 11px}.path-block>span{font:700 8px Rajdhani,sans-serif;color:#8d80a0;letter-spacing:1px;white-space:nowrap}.path-block code{font:9px ui-monospace,monospace;color:#b9a9d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.path-block button{border:0;background:none;color:#9d8bb8;cursor:pointer;font-size:15px}.integrity-note{display:flex;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(184,157,226,.1)}.note-icon{display:grid;place-items:center;flex:none;width:15px;height:15px;border:1px solid rgba(123,217,232,.35);color:var(--cyan);border-radius:50%;font-size:9px}.integrity-note p{margin:0;color:#887d99;font-size:9px;line-height:1.65}.integrity-note strong{color:#c4b7d6;font-weight:600}.activity-card{margin-top:16px;padding:15px 19px}.activity-title{display:flex;justify-content:space-between;align-items:center}.activity-title span:last-child{font:700 9px Rajdhani,sans-serif;letter-spacing:1.3px;color:#8c819b}.activity-log{margin-top:11px;border-top:1px solid rgba(184,157,226,.1);padding-top:8px;max-height:100px;overflow:auto}.log-line{display:flex;gap:12px;padding:4px 0;font-size:9px}.log-line span{font:600 9px ui-monospace,monospace;color:#756a87;white-space:nowrap}.log-line p{margin:0;color:#a79bb7;line-height:1.5}.log-line.error p{color:#ff9aaf}.log-line.success p{color:#98dfbc}.footer{display:flex;justify-content:space-between;gap:14px;padding:20px 4px 0;color:#625873;font:600 8px Rajdhani,sans-serif;letter-spacing:1.2px}.footer b{color:var(--purple);padding:0 4px}
+@media(max-width:920px){.workspace{grid-template-columns:1fr}.control-card{min-height:auto}.stage{height:420px}.control-footnote{margin-top:4px}}@media(max-width:560px){.topbar{height:65px;padding:0 16px}.topbar-right{gap:10px}.status-light{font-size:8px}.version{font-size:8px}.brand-mark{width:34px;height:34px}.shell{width:calc(100% - 24px);padding:34px 0 22px}.intro{margin-left:3px;margin-bottom:22px}.intro p{font-size:10px}.viewer-card,.control-card{padding:14px}.stage{height:350px}.stage-overlay-top,.stage-coordinates{left:10px;right:10px;font-size:7px;letter-spacing:1px}.viewer-footer{font-size:8px}.panel-heading h2{font-size:17px}.result-card{padding:15px}.result-content{gap:9px}.download-button{padding:10px 11px;font-size:9px}.path-block{align-items:flex-start;flex-wrap:wrap}.path-block>span{width:100%}.path-block code{width:calc(100% - 35px);white-space:normal;overflow-wrap:anywhere;line-height:1.5}.footer{font-size:7px;letter-spacing:.8px}.footer span:last-child{text-align:right}}
+
+
+/* Compact preview-first layout */
+#animationGroup[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(110,62,185,.26),transparent 43%),radial-gradient(ellipse at 96% 55%,rgba(37,102,151,.12),transparent 33%),#090611}
+.topbar{height:58px;padding:0 clamp(14px,3vw,34px)}.brand-copy strong{font-size:20px;letter-spacing:.5px}.shell{width:min(1480px,calc(100% - 24px));padding:14px 0 22px}.workspace{grid-template-columns:minmax(0,1.85fr) minmax(255px,.72fr);gap:12px}.viewer-card{padding:12px}.control-card{padding:16px}.panel{border-radius:14px}.panel-heading{margin-bottom:10px}.panel-heading h2{font-size:17px}.micro-label,.step-number,.field-index{display:none}.stage{height:clamp(400px,66vh,720px);border-radius:12px}.stage-overlay-top,.stage-coordinates{font-size:0}.viewer-footer{padding-top:8px;font-size:9px}.source-box,.control-footnote,.activity-card,.footer,.intro{display:none!important}.field-group{margin:5px 0 14px}.field-group label{font-size:10px;letter-spacing:1.2px;margin-bottom:7px}.select-wrap select{height:42px;font-size:12px}.selection-summary{padding:8px 10px;margin:2px 0 12px}.process-button{height:45px}.result-card{margin-top:12px;padding:12px 15px}.result-heading{margin-bottom:8px}.result-content{gap:10px}.result-file-icon{width:32px;height:32px}.result-info strong{font-size:11px}.result-info small{font-size:9px}.download-button{height:36px;padding:0 12px;font-size:9px}.path-block{margin-top:9px;padding-top:8px}.path-block span{font-size:8px}.path-block code{font-size:8px;max-width:80%;overflow-wrap:anywhere}.integrity-note{display:none!important}.viewer-tools{gap:8px}.live-chip{padding:5px 7px}.stage-message strong{font-size:13px}.stage-message p{display:none}
+@media(max-width:760px){.shell{width:calc(100% - 16px);padding-top:8px}.workspace{grid-template-columns:1fr;gap:9px}.viewer-card{padding:9px}.stage{height:54vh;min-height:330px;max-height:550px}.control-card{padding:12px}.panel-heading{margin-bottom:8px}.control-card .panel-heading{margin-bottom:6px}.field-group{margin:4px 0 9px}.selection-summary{display:none}.result-card{padding:10px}.path-block{display:none}.viewer-footer{font-size:8px}.result-content{flex-wrap:wrap}.download-button{margin-left:auto}}
+
+</style>
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <div class="topbar-right"><span class="status-light"><i></i><b id="activityState">READY</b></span></div>
+  </header>
+
+  <main id="top" class="shell">
+
+
+    <section class="workspace">
+      <div class="viewer-card panel">
+        <div class="panel-heading viewer-heading">
+          <div><h2>3D PREVIEW</h2></div>
+          <div class="viewer-tools">
+            <span class="live-chip"><i></i> 3D</span>
+            <button id="resetView" class="icon-button" type="button" title="Reset camera" aria-label="Reset camera">↻</button>
+          </div>
+        </div>
+        <div id="stage" class="stage">
+          <div class="stage-vignette"></div>
+          <div class="stage-overlay-top"><span></span><span id="stageState">READY</span></div>
+          <div id="stageMessage" class="stage-message">
+            <div class="model-symbol"><span></span><span></span><span></span></div>
+            <strong>PILIH PET</strong>
+            <p></p>
+          </div>
+          <div class="stage-coordinates"><span></span><span></span></div>
+        </div>
+        <div class="viewer-footer">
+          <span><b class="dot-purple"></b> 3D PREVIEW</span>
+          <span id="modelName"></span>
+        </div>
+      </div>
+
+      <aside class="control-card panel">
+        <div class="panel-heading">
+          <div><h2>PET</h2></div>
+          
+        </div>
+<div class="field-group">
+          <label for="petSelect">PET</label>
+          <div class="select-wrap"><select id="petSelect" disabled><option value="">Memuat…</option></select><span class="select-arrow">⌄</span></div>
+        </div>
+
+        <div class="field-group">
+          <label for="skinSelect">SKIN</label>
+          <div class="select-wrap"><select id="skinSelect" disabled><option value="">Select a pet first</option></select><span class="select-arrow">⌄</span></div>
+        </div>
+
+        <div class="field-group" id="animationGroup" hidden>
+          <label for="animationSelect">ANIMASI</label>
+          <div class="select-wrap"><select id="animationSelect"><option value="">Pilih animasi</option></select><span class="select-arrow">⌄</span></div>
+        </div>
+        <div class="selection-summary" id="selectionSummary" hidden>
+          <div class="summary-row"><span>Pet</span><strong id="summaryPet">—</strong></div>
+          <div class="summary-row"><span>Skin</span><strong id="summarySkin">—</strong></div>
+          <div class="summary-row"><span>Bundle</span><strong id="summarySize">—</strong></div>
+        </div>
+
+        <button id="processButton" class="process-button" type="button" disabled>
+          <span class="process-icon">✦</span><span>PROSES BUNDLE</span><span class="process-arrow">→</span>
+        </button>
+        <div id="progressWrap" class="progress-wrap" hidden><div class="progress-track"><span id="progressBar"></span></div><small id="progressText">Preparing…</small></div>
+
+        
+      </aside>
+    </section>
+
+    <section class="result-card panel">
+      <div class="panel-heading result-heading">
+        <div><h2>HASIL</h2></div>
+        <span id="resultBadge" class="result-badge">—</span>
+      </div>
+      <div class="result-content">
+        <div class="result-file-icon">ZIP</div>
+        <div class="result-info"><strong id="resultName">Bundle</strong><small id="resultMeta"></small></div>
+        <button id="downloadButton" class="download-button" type="button" disabled>UNDUH <span>↓</span></button>
+      </div>
+      <div class="path-block"><span>PATH</span><code id="outputPath">PETMOD-[CODE]/com.dts.freefireth/files/contentcache/Optional/android/optionalpetres/gameassetbundles/</code><button id="copyPath" type="button" aria-label="Copy output path" title="Copy path">⧉</button></div>
+</section>
+  </main>
+  <script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const $ = (id) => document.getElementById(id);
+const PETS = {
+  '001':'Cat','021':'Panther','041':'Shiba','051':'Fox','061':'Robot','071':'Poring',
+  '081':'Otter','091':'Hawk','101':'Penguin','111':'Raccoon','121':'Baboon','131':'Dragon',
+  '141':'Alien','151':'Duck','161':'Tiger','171':'Rabbit','181':'Yeti','191':'Tortoise',
+  '201':'Axolotl','211':'Surfshark','221':'Owl','231':'Wolf','241':'Flying Creature','261':'Pug'
+};
+const OUTER_PATH = 'com.dts.freefireth/files/contentcache/Optional/android/optionalpetres/gameassetbundles/';
+const UTF8 = new TextDecoder('utf-8');
+const encoder = new TextEncoder();
+
+let libsReady = false;
+let repositoryManifest = null;
+let gltfLoader = null;
+let animationMixer = null;
+let currentGltfAnimations = [];
+let effectGroup = null;
+let effectSimulators = [];
+let loadedEffectData = [];
+let previewClock = null;
+let petCatalog = [];
+let selectedPet = null;
+let processedBlob = null;
+let downloadUrl = null;
+let scene3D = null;
+let camera3D = null;
+let renderer3D = null;
+let controls3D = null;
+let loadedModel = null;
+let rafId = 0;
+
+function log(message, type = '') {
+  const host = $('activityLog');
+  if (!host) { if(type==='error') console.error(message); else console.log(message); return; }
+  const line = document.createElement('div');
+  line.className = `log-line ${type}`;
+  const time = new Date().toLocaleTimeString('id-ID', {hour12:false});
+  const stamp = document.createElement('span');
+  stamp.textContent = time;
+  const body = document.createElement('p');
+  body.textContent = message;
+  line.append(stamp, body);
+  host.prepend(line);
+  while (host.children.length > 8) host.lastElementChild.remove();
+}
+
+function setActivity(value) { const el=$('activityState'); if(el)el.textContent=value; }
+function setProgress(value, message) {
+  $('progressWrap').hidden = false;
+  $('progressBar').style.width = `${Math.max(0, Math.min(100, value))}%`;
+  $('progressText').textContent = message;
+}
+function hideProgress() { $('progressWrap').hidden = true; $('progressBar').style.width = '0%'; }
+function formatBytes(n) {
+  if (!Number.isFinite(n)) return '—';
+  if (n < 1024) return `${n.toLocaleString('id-ID')} B`;
+  if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 ** 2).toFixed(2)} MB`;
+}
+function align(n, a) { return Math.ceil(n / a) * a; }
+function ensureRange(pos, need, total, label = 'data') {
+  if (!Number.isSafeInteger(pos) || !Number.isSafeInteger(need) || pos < 0 || need < 0 || pos + need > total) {
+    throw new Error(`Invalid ${label} range.`);
+  }
+}
+
+function loadClassicScript(url) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = url;
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error(`Could not load required codec: ${url}`));
+    document.head.appendChild(s);
+  });
+}
+
+async function ensureLibraries() {
+  if (libsReady) return;
+  setActivity('LOADING CODECS');
+  await loadClassicScript('https://cdn.jsdelivr.net/gh/hyfaust/lz4-web@main/js/lz4-block.js');
+  await loadClassicScript('https://cdn.jsdelivr.net/gh/hyfaust/lz4-web@main/js/lz4hc.js');
+  await loadClassicScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');
+  await loadClassicScript('https://cdn.jsdelivr.net/npm/spark-md5@3.0.2/spark-md5.min.js');
+  if (!window.LZ4Block?.decompress || !window.LZ4HC?.compress || !window.JSZip || !window.SparkMD5) {
+    throw new Error('A required browser library did not initialize. Check the internet connection and reload.');
+  }
+  libsReady = true;
+  setActivity('READY');
+}
+
+class Reader {
+  constructor(bytes, little = false) {
+    this.bytes = bytes;
+    this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    this.p = 0;
+    this.little = little;
+  }
+  need(n, label) { ensureRange(this.p, n, this.bytes.length, label); }
+  u8() { this.need(1, 'byte'); return this.view.getUint8(this.p++); }
+  i16() { this.need(2, 'int16'); const v=this.view.getInt16(this.p,this.little); this.p+=2; return v; }
+  u16() { this.need(2, 'uint16'); const v=this.view.getUint16(this.p,this.little); this.p+=2; return v; }
+  i32() { this.need(4, 'int32'); const v=this.view.getInt32(this.p,this.little); this.p+=4; return v; }
+  u32() { this.need(4, 'uint32'); const v=this.view.getUint32(this.p,this.little); this.p+=4; return v; }
+  i64() { this.need(8, 'int64'); const v=this.view.getBigInt64(this.p,this.little); this.p+=8; return v; }
+  u64() { this.need(8, 'uint64'); const v=this.view.getBigUint64(this.p,this.little); this.p+=8; return v; }
+  f32() { this.need(4, 'float32'); const v=this.view.getFloat32(this.p,this.little); this.p+=4; return v; }
+  f64() { this.need(8, 'float64'); const v=this.view.getFloat64(this.p,this.little); this.p+=8; return v; }
+  take(n) { this.need(n, 'byte range'); const v=this.bytes.slice(this.p,this.p+n); this.p+=n; return v; }
+  cstr() {
+    const start=this.p;
+    while (this.p < this.bytes.length && this.bytes[this.p] !== 0) this.p++;
+    if (this.p >= this.bytes.length) throw new Error('Unterminated Unity string.');
+    const result=UTF8.decode(this.bytes.subarray(start,this.p));
+    this.p++;
+    return result;
+  }
+  alignedString() { const n=this.u32(); const s=UTF8.decode(this.take(n)); this.p=align(this.p,4); this.need(0,'aligned string'); return s; }
+  skip(n) { this.need(n,'skip range'); this.p+=n; }
+  align(n) { this.p=align(this.p,n); this.need(0,'alignment'); }
+}
+
+function readU32BE(bytes, offset) {
+  ensureRange(offset,4,bytes.length,'header');
+  return new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(offset,false);
+}
+function readU64BE(bytes, offset) {
+  ensureRange(offset,8,bytes.length,'header');
+  return new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getBigUint64(offset,false);
+}
+
+function parseUnityFS(bytes) {
+  const r = new Reader(bytes,false);
+  const magic=r.cstr();
+  if (magic !== 'UnityFS') throw new Error(`Expected UnityFS, found ${magic || 'unknown container'}.`);
+  const format=r.u32();
+  const playerVersion=r.cstr();
+  const engineVersion=r.cstr();
+  const sizeOffset=r.p;
+  const declaredSize=Number(r.u64());
+  const compressedInfoSize=r.u32();
+  const uncompressedInfoSize=r.u32();
+  const flags=r.u32();
+  if (format >= 7) r.align(16);
+  if (flags & 0x80) throw new Error('This bundle uses block-info-at-end layout, which this build does not rewrite.');
+  const infoOffset=r.p;
+  ensureRange(infoOffset,compressedInfoSize,bytes.length,'compressed block info');
+  const infoCompressed=bytes.subarray(infoOffset,infoOffset+compressedInfoSize);
+  const infoCodec=flags & 0x3f;
+  let info;
+  if (infoCodec === 0) info=infoCompressed.slice();
+  else if (infoCodec === 2 || infoCodec === 3) info=window.LZ4Block.decompress(infoCompressed,uncompressedInfoSize);
+  else throw new Error(`Unsupported block-info compression type ${infoCodec}.`);
+  if (info.length !== uncompressedInfoSize) throw new Error('UnityFS block-info size validation failed.');
+
+  const ir=new Reader(info,false);
+  const dataHash=ir.take(16);
+  const blockCount=ir.u32();
+  if (blockCount < 1 || blockCount > 10000) throw new Error('Invalid UnityFS block count.');
+  const blocks=[];
+  for (let i=0;i<blockCount;i++) blocks.push({uncompressedSize:ir.u32(),compressedSize:ir.u32(),flags:ir.u16()});
+  const nodeCount=ir.u32();
+  if (nodeCount < 1 || nodeCount > 10000) throw new Error('Invalid UnityFS node count.');
+  const nodes=[];
+  for (let i=0;i<nodeCount;i++) {
+    const offset=ir.u64();
+    const size=ir.u64();
+    const nodeFlags=ir.u32();
+    const path=ir.cstr();
+    nodes.push({offset,size,flags:nodeFlags,path});
+  }
+  const dataOffset=align(infoOffset+compressedInfoSize,(flags & 0x200) ? 16 : 1);
+  let cursor=dataOffset;
+  let streamOffset=0;
+  const pieces=[];
+  for (const block of blocks) {
+    ensureRange(cursor,block.compressedSize,bytes.length,'compressed UnityFS block');
+    const raw=bytes.subarray(cursor,cursor+block.compressedSize);
+    const kind=block.flags & 0x3f;
+    let unpacked;
+    if (kind===0) unpacked=raw.slice();
+    else if (kind===2 || kind===3) unpacked=window.LZ4Block.decompress(raw,block.uncompressedSize);
+    else throw new Error(`Unsupported UnityFS data block compression type ${kind}.`);
+    if (unpacked.length !== block.uncompressedSize) throw new Error('UnityFS block decompression length mismatch.');
+    pieces.push({start:streamOffset,bytes:unpacked,oldFlags:block.flags});
+    streamOffset+=unpacked.length;
+    cursor+=block.compressedSize;
+  }
+  const full=new Uint8Array(streamOffset);
+  for (const part of pieces) full.set(part.bytes,part.start);
+  for (const n of nodes) {
+    const o=Number(n.offset),s=Number(n.size);
+    if (!Number.isSafeInteger(o)||!Number.isSafeInteger(s)||o<0||s<0||o+s>full.length) throw new Error('UnityFS node points outside its data stream.');
+  }
+  if (declaredSize && declaredSize !== bytes.length) throw new Error(`UnityFS header length mismatch (${declaredSize} vs ${bytes.length}).`);
+  return {format,playerVersion,engineVersion,sizeOffset,declaredSize,flags,infoCodec,blocks,pieces,nodes,full,consumedBytes:cursor};
+}
+
+function parseSerializedAssetBundle(bytes) {
+  const h=new Reader(bytes,false);
+  const metadataSize0=h.u32();
+  const fileSize0=h.u32();
+  const version=h.u32();
+  const dataOffset0=h.u32();
+  if (version < 14 || version > 23) throw new Error(`SerializedFile version ${version} is not supported by this build.`);
+  const endianMarker=h.u8();
+  h.skip(3); // SerializedFile endianness byte + three reserved bytes
+  let metadataSize=metadataSize0;
+  let fileSize=fileSize0;
+  let dataOffset=BigInt(dataOffset0);
+  if (version >= 22) {
+    metadataSize=h.u32();
+    fileSize=Number(h.i64());
+    dataOffset=h.i64();
+    h.i64(); // reserved field in extended SerializedFile header
+  }
+  if (endianMarker !== 0 && endianMarker !== 1) throw new Error(`Invalid SerializedFile endianness marker ${endianMarker}.`);
+  const little=endianMarker === 0;
+  if (!Number.isSafeInteger(fileSize) || fileSize !== bytes.length) throw new Error(`SerializedFile length mismatch (${fileSize} vs ${bytes.length}).`);
+  if (dataOffset < 0n || dataOffset > BigInt(bytes.length)) throw new Error('SerializedFile data offset is outside the file.');
+  const r=new Reader(bytes,little);
+  r.p=h.p;
+  const unityVersion=version >= 7 ? r.cstr() : '2.5.0f5';
+  const platform=version >= 8 ? r.u32() : 0;
+  const enableTypeTrees=version >= 13 ? r.u8() !== 0 : false;
+  const typeCount=r.u32();
+  if (typeCount > 10000) throw new Error('Unreasonable Unity type count.');
+  const classIds=[];
+  for (let i=0;i<typeCount;i++) {
+    const classId=r.i32();
+    if (version >= 16) r.u8(); // is stripped
+    if (version >= 17) r.i16(); // script type index
+    if (version >= 13) {
+      if ((version < 16 && classId < 0) || (version >= 16 && classId === 114)) r.skip(16);
+      r.skip(16); // old type hash
+    }
+    if (enableTypeTrees) {
+      const nodeCount=r.u32();
+      const stringSize=r.u32();
+      if (nodeCount > 1000000 || stringSize > bytes.length) throw new Error('Invalid Unity type tree bounds.');
+      r.skip(nodeCount * (version >= 19 ? 32 : 24));
+      r.skip(stringSize);
+      if (version >= 21) {
+        const dependencyCount=r.i32();
+        if (dependencyCount < 0 || dependencyCount > 1000000) throw new Error('Invalid type dependency count.');
+        r.skip(dependencyCount * 4);
+      }
+    }
+    classIds.push(classId);
+  }
+  if (version >= 7 && version < 14) r.i32();
+  const objectCount=r.i32();
+  if (objectCount < 1 || objectCount > 1000000) throw new Error('Invalid Unity object count.');
+  let assetBundleObject=null;
+  for (let i=0;i<objectCount;i++) {
+    if (version >= 14) r.align(4);
+    const pathId=version >= 14 ? r.i64() : BigInt(r.i32());
+    const offset=version >= 22 ? r.i64() : BigInt(r.u32());
+    const size=r.u32();
+    const typeId=r.i32();
+    const classId=classIds[typeId];
+    if (version < 11) r.i16();
+    if (version >= 11 && version < 17) r.i16();
+    if (version === 15 || version === 16) r.u8();
+    if (pathId === 1n && classId === 142) {
+      const absolute=Number(dataOffset+offset);
+      ensureRange(absolute,size,bytes.length,'AssetBundle object');
+      assetBundleObject={offset:absolute,size};
+    }
+  }
+  if (version >= 11) {
+    const scriptCount=r.i32();
+    if (scriptCount < 0 || scriptCount > 1000000) throw new Error('Invalid script type count.');
+    for (let i=0;i<scriptCount;i++) {
+      r.i32();
+      if (version < 14) r.i32();
+      else { r.align(4); r.i64(); }
+    }
+  }
+  const externalCount=r.i32();
+  if (externalCount < 0 || externalCount > 100000) throw new Error('Invalid external reference count.');
+  for (let i=0;i<externalCount;i++) {
+    if (version >= 6) r.cstr();
+    if (version >= 5) { r.skip(16); r.i32(); }
+    r.cstr();
+  }
+  if (version >= 20) {
+    const referenceTypeCount=r.i32();
+    if (referenceTypeCount < 0 || referenceTypeCount > 100000) throw new Error('Invalid reference type count.');
+    for (let i=0;i<referenceTypeCount;i++) {
+      const classId=r.i32();
+      if (version >= 16) r.u8();
+      if (version >= 17) r.i16();
+      if (version >= 13) {
+        if ((version < 16 && classId < 0) || (version >= 16 && classId === 114)) r.skip(16);
+        r.skip(16);
+      }
+      if (enableTypeTrees) {
+        const nodeCount=r.u32();
+        const stringSize=r.u32();
+        r.skip(nodeCount * (version >= 19 ? 32 : 24));
+        r.skip(stringSize);
+        if (version >= 21) { r.cstr(); r.cstr(); r.cstr(); }
+      }
+    }
+  }
+  if (version >= 5) r.cstr();
+  if (!assetBundleObject) throw new Error('AssetBundle object (PathID 1 / ClassID 142) was not found.');
+  if (platform !== 13) throw new Error(`Unexpected target platform ${platform}; expected Android (13).`);
+
+  const a=new Reader(bytes.subarray(assetBundleObject.offset,assetBundleObject.offset+assetBundleObject.size),little);
+  a.alignedString(); // m_Name
+  const preloadCount=a.i32();
+  if (preloadCount < 0 || preloadCount > 2000000) throw new Error('Invalid AssetBundle preload table.');
+  a.skip(preloadCount * 12);
+  const containerCount=a.i32();
+  if (containerCount < 0 || containerCount > 200000) throw new Error('Invalid AssetBundle container count.');
+  const entries=[];
+  for (let i=0;i<containerCount;i++) {
+    const key=a.alignedString();
+    const infoOffset=assetBundleObject.offset+a.p;
+    const preloadIndex=a.i32();
+    const preloadSize=a.i32();
+    const fileId=a.i32();
+    const pathId=a.i64();
+    const {kind,slug}=entryKindSlug(key);
+    entries.push({key,infoOffset,preloadIndex,preloadSize,fileId,pathId,kind,slug,pathClass:pathClass(key)});
+  }
+  return {version,unityVersion,platform,entries,assetBundleObject};
+}
+
+const UNITY_SHARED_STRINGS = ['AABB','AnimationClip','AnimationCurve','AnimationState','Array','Base','BitField','bitset','bool','char','ColorRGBA','Component','data','deque','double','dynamic_array','FastPropertyName','first','float','Font','GameObject','Generic Mono','GradientNEW','GUID','GUIStyle','int','list','long long','map','Matrix4x4f','MdFour','MonoBehaviour','MonoScript','m_ByteSize','m_Curve','m_EditorClassIdentifier','m_EditorHideFlags','m_Enabled','m_ExtensionPtr','m_GameObject','m_Index','m_IsArray','m_IsStatic','m_MetaFlag','m_Name','m_ObjectHideFlags','m_PrefabInternal','m_PrefabParentObject','m_Script','m_StaticEditorFlags','m_Type','m_Version','Object','pair','PPtr<Component>','PPtr<GameObject>','PPtr<Material>','PPtr<MonoBehaviour>','PPtr<MonoScript>','PPtr<Object>','PPtr<Prefab>','PPtr<Sprite>','PPtr<TextAsset>','PPtr<Texture>','PPtr<Texture2D>','PPtr<Transform>','Prefab','Quaternionf','Rectf','RectInt','RectOffset','second','set','short','size','SInt16','SInt32','SInt64','SInt8','staticvector','string','TextAsset','TextMesh','Texture','Texture2D','Transform','TypelessData','UInt16','UInt32','UInt64','UInt8','unsigned int','unsigned long long','unsigned short','vector','Vector2f','Vector3f','Vector4f','m_ScriptingClassIdentifier','Gradient'];
+const UNITY_SHARED_OFFSETS = (() => {
+  const out = new Map(); let offset = 0;
+  for (const value of UNITY_SHARED_STRINGS) { out.set(offset, value); offset += encoder.encode(value).length + 1; }
+  return out;
+})();
+
+let previewLoadSequence = 0;
+
+function clearPetPreview() {
+  previewLoadSequence++;
+  disposeLoadedModel();
+  $('stageMessage').style.display='grid';
+  $('stageMessage').querySelector('strong').textContent='PILIH PET';
+  $('stageMessage').querySelector('p').textContent='';
+  $('stageState').textContent='READY';
+  $('modelName').textContent='';
+  $('animationGroup').hidden=true;
+}
+
+function disposeObjectTree(root) {
+  if (!root) return;
+  const geometries=new Set(),materials=new Set(),textures=new Set();
+  const textureKeys=['map','normalMap','roughnessMap','metalnessMap','emissiveMap','alphaMap','aoMap','bumpMap','displacementMap','lightMap','envMap'];
+  root.traverse(object=>{
+    if(object.geometry)geometries.add(object.geometry);
+    if(object.userData?.spriteTexture)textures.add(object.userData.spriteTexture);
+    if(object.material){
+      for(const material of (Array.isArray(object.material)?object.material:[object.material])){
+        materials.add(material);
+        for(const key of textureKeys)if(material[key])textures.add(material[key]);
+      }
+    }
+  });
+  for(const geometry of geometries)geometry.dispose();
+  for(const material of materials)material.dispose();
+  for(const texture of textures)texture.dispose();
+}
+
+async function disposeLoadedModel() {
+  if (animationMixer) {
+    animationMixer.stopAllAction();
+    if (loadedModel) animationMixer.uncacheRoot(loadedModel);
+  }
+  animationMixer=null;
+  currentGltfAnimations=[];
+  effectGroup=null;
+  effectSimulators=[];
+  loadedEffectData=[];
+  if (loadedModel && scene3D) {
+    scene3D.remove(loadedModel);
+    disposeObjectTree(loadedModel);
+  }
+  loadedModel=null;
+}
+
+function makeGlowTexture() {
+  const c=document.createElement('canvas'); c.width=c.height=64;
+  const g=c.getContext('2d'); const grad=g.createRadialGradient(32,32,1,32,32,31);
+  grad.addColorStop(0,'rgba(255,255,255,1)'); grad.addColorStop(.22,'rgba(213,205,255,.92)');
+  grad.addColorStop(.55,'rgba(140,111,255,.42)'); grad.addColorStop(1,'rgba(90,70,180,0)');
+  g.fillStyle=grad;g.fillRect(0,0,64,64); const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+
+function attachSourceParticlePreview(effectData, root, preset='lobby') {
+  if (effectGroup && root) {
+    root.remove(effectGroup);
+    effectGroup.traverse(o=>{if(o.material)o.material.dispose();});
+    effectGroup.userData?.spriteTexture?.dispose?.();
+  }
+  effectGroup=null;effectSimulators=[];
+  if (!Array.isArray(effectData) || !root) return;
+  const prefabName=selectedPet?.effectPresets?.[preset] || selectedPet?.effectPresets?.lobby;
+  const chosen=effectData.find(x=>prefabName ? String(x.prefab||'').toLowerCase().endsWith(String(prefabName).toLowerCase()) : /vfx_pet_lobby/i.test(x.prefab||''));
+  if (!chosen) return;
+  const group=new THREE.Group();group.name='PreviewParticleApproximation';root.add(group);effectGroup=group;
+  const spriteTexture=makeGlowTexture();
+  const systems=(chosen.systems||[]).filter(s=>s.emissionEnabled && s.initialEnabled && (s.rate>0 || s.rateMin>0));
+  for (const s of systems) {
+    const color=s.color||{r:1,g:1,b:1,a:1};
+    const mat=new THREE.SpriteMaterial({map:spriteTexture,color:new THREE.Color(color.r,color.g,color.b),transparent:true,opacity:Math.max(.2,Math.min(1,color.a??1)),blending:THREE.AdditiveBlending,depthWrite:false});
+    const emit=new THREE.Group();
+    emit.position.set(s.position?.x||0,s.position?.y||0,-(s.position?.z||0));
+    group.add(emit);
+    const rate=Math.max(2,Math.min(28,Number(s.rate)||Number(s.rateMin)||6));
+    const life=Math.max(.15,Math.min(3,Number(s.lifetime)||1));
+    const count=Math.max(4,Math.min(36,Math.ceil(rate*life)));
+    const particles=[];
+    for(let i=0;i<count;i++){
+      const sprite=new THREE.Sprite(mat.clone());
+      const size=Math.max(.018,Math.min(.16,Number(s.size)||.05));
+      sprite.scale.setScalar(size*(.7+Math.random()*.55));
+      sprite.visible=false;emit.add(sprite);
+      particles.push({sprite,age:life*Math.random(),life,seed:Math.random()*Math.PI*2,speed:Number(s.speed)||0,size});
+    }
+    effectSimulators.push({emit,particles,rate,life,speed:Number(s.speed)||0,radius:Math.max(.02,Math.min(.45,Number(s.radius)||.18)),color:new THREE.Color(color.r,color.g,color.b),elapsed:0});
+  }
+  group.userData.spriteTexture=spriteTexture;
+}
+
+function updateEffects(dt) {
+  for (const sys of effectSimulators) {
+    sys.elapsed+=dt;
+    for (let i=0;i<sys.particles.length;i++) {
+      const p=sys.particles[i];p.age+=dt;
+      if (p.age>=p.life) p.age-=p.life;
+      const t=p.age/p.life;
+      const a=(p.seed + p.age*2.5);
+      const radial=sys.radius*(.25+t*.75);
+      p.sprite.position.set(Math.cos(a)*radial, .04+Math.sin(a*.7)*radial + t*(.18+sys.speed*.035), Math.sin(a)*radial);
+      const fade=Math.sin(Math.PI*t);
+      p.sprite.material.opacity=Math.max(0,fade*.85);
+      const pulse=.72+.28*Math.sin(t*Math.PI*2+p.seed);
+      p.sprite.scale.setScalar(p.size*(.45+fade*.85)*pulse);
+      p.sprite.visible=fade>.03;
+    }
+  }
+}
+
+function populateAnimationControl(clips) {
+  const group=$('animationGroup'),select=$('animationSelect');
+  select.innerHTML='';
+  if(!clips.length){group.hidden=true;return;}
+  for(const clip of clips){const o=document.createElement('option');o.value=clip.name;o.textContent=clip.name.replace(/^Pet_Cat_/,'').replaceAll('_',' ');select.appendChild(o);}
+  group.hidden=false;
+  const preferred=clips.find(c=>/Lobby02|Idle/i.test(c.name))||clips[0];select.value=preferred.name;
+  playSelectedAnimation();
+}
+
+function playSelectedAnimation() {
+  if(!animationMixer || !currentGltfAnimations.length)return;
+  animationMixer.stopAllAction();
+  const chosen=currentGltfAnimations.find(c=>c.name===$('animationSelect').value)||currentGltfAnimations[0];
+  if(chosen){const action=animationMixer.clipAction(chosen);action.reset();action.setLoop(THREE.LoopRepeat,Infinity);action.play();}
+  if(loadedModel && loadedEffectData.length){
+    const clipName=chosen?.name||'';
+    const desired=/Eat/i.test(clipName)?'eat':(/Dance/i.test(clipName)?'dance':(/Show|Cheer/i.test(clipName)?'showoff':'lobby'));
+    const preset=selectedPet?.effectPresets?.[desired]?desired:(selectedPet?.effectPresets?.lobby?'lobby':Object.keys(selectedPet?.effectPresets||{})[0]||'lobby');
+    attachSourceParticlePreview(loadedEffectData,loadedModel,preset);
+  }
+}
+
+async function loadPetPreview(skinSlug) {
+  const sequence=++previewLoadSequence;
+  if (!skinSlug || !selectedPet) { clearPetPreview(); return; }
+  await disposeLoadedModel();
+  if(sequence!==previewLoadSequence)return;
+  const assetPath=selectedPet.previewAssets?.[skinSlug];
+  if (!assetPath) {
+    $('stageMessage').style.display='grid';
+    $('stageMessage').querySelector('strong').textContent='PREVIEW BELUM TERSEDIA';
+    $('stageMessage').querySelector('p').textContent='';
+    $('stageState').textContent='BELUM DIKONVERSI';
+    $('modelName').textContent=skinLabel(skinSlug);
+    $('animationGroup').hidden=true;
+    return;
+  }
+  if (!renderer3D || !scene3D) { $('stageState').textContent='WEBGL ERROR'; return; }
+  $('stageState').textContent='MEMUAT';
+  $('stageMessage').style.display='grid';
+  $('stageMessage').querySelector('strong').textContent='MEMUAT PET';
+  $('stageMessage').querySelector('p').textContent='';
+  $('modelName').textContent=skinLabel(skinSlug);
+  try {
+    if(!gltfLoader)gltfLoader=new GLTFLoader();
+    const gltf=await gltfLoader.loadAsync(assetPath);
+    if(sequence!==previewLoadSequence){disposeObjectTree(gltf.scene);return;}
+    loadedModel=gltf.scene;loadedModel.name=`${selectedPet.name}_${skinSlug}`;
+    loadedModel.traverse(o=>{if(o.isMesh||o.isSkinnedMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide;}}});
+    const box=new THREE.Box3().setFromObject(loadedModel);const size=box.getSize(new THREE.Vector3());const center=box.getCenter(new THREE.Vector3());
+    const max=Math.max(size.x,size.y,size.z);if(!Number.isFinite(max)||max<=0)throw new Error('Model bounds invalid.');
+    const scale=2.35/max;loadedModel.scale.setScalar(scale);loadedModel.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);loadedModel.updateMatrixWorld(true);
+    scene3D.add(loadedModel);
+    currentGltfAnimations=gltf.animations||[];
+    if(currentGltfAnimations.length){animationMixer=new THREE.AnimationMixer(loadedModel);populateAnimationControl(currentGltfAnimations);}else{$('animationGroup').hidden=true;}
+    const effectPath=selectedPet.effectAssets?.[skinSlug];
+    const fx=effectPath?await fetch(effectPath).then(r=>r.ok?r.json():[]).catch(()=>[]):[];
+    if(sequence!==previewLoadSequence)return;
+    loadedEffectData=fx;
+    attachSourceParticlePreview(fx,loadedModel,'lobby');
+    controls3D.target.set(0,.85,0);camera3D.position.set(-3.9,2.45,-5.4);controls3D.update();
+    $('stageMessage').style.display='none';$('stageState').textContent='3D AKTIF';
+    $('modelName').textContent=`${selectedPet.name} · ${skinLabel(skinSlug)}`;
+  } catch(error) {
+    if(sequence!==previewLoadSequence)return;
+    await disposeLoadedModel();
+    $('stageMessage').style.display='grid';$('stageMessage').querySelector('strong').textContent='PREVIEW GAGAL';$('stageMessage').querySelector('p').textContent='';
+    $('stageState').textContent='ERROR';$('modelName').textContent=error?.message||'Error';
+    log(`Preview: ${error?.message||'Load failed'}`,'error');
+  }
+}
+
+function entryKindSlug(key) {
+  const name=key.slice(key.lastIndexOf('/')+1).toLowerCase();
+  if (!name.endsWith('.prefab')) return {kind:null,slug:null};
+  if (name.startsWith('pet_3p_')) return {kind:'pet3p',slug:name.slice(7,-7)};
+  if (name.startsWith('uiavatarpet_')) return {kind:'ui',slug:name.slice(12,-7)};
+  if (name.startsWith('pet_')) return {kind:'pet',slug:name.slice(4,-7)};
+  return {kind:null,slug:null};
+}
+function pathClass(key) {
+  const k=key.toLowerCase();
+  if (k.includes('/petpure/')) return 'petpure';
+  if (k.includes('/lobby/')) return 'lobby';
+  if (k.includes('/ipcooperation/')) return 'special';
+  if (k.includes('/ingame/pet/')) return 'normal';
+  return 'other';
+}
+function skinLabel(slug) {
+  return slug.split('_').map(word => word ? word[0].toUpperCase()+word.slice(1) : word).join(' ');
+}
+function collectVariants(entries) {
+  const petSlugs=new Set(entries.filter(e=>e.kind==='pet').map(e=>e.slug));
+  const variants=[...new Set(entries.filter(e=>e.kind==='pet3p' && petSlugs.has(e.slug)).map(e=>e.slug))];
+  return variants.sort((a,b)=>a.localeCompare(b,'en'));
+}
+function donorClassOrder(targetClass) {
+  const orders={
+    special:['special','normal','petpure','lobby','other'],
+    normal:['normal','petpure','special','lobby','other'],
+    petpure:['petpure','normal','special','lobby','other'],
+    lobby:['lobby','special','normal','petpure','other'],
+    other:['other','normal','petpure','special','lobby']
+  };
+  return orders[targetClass] || orders.other;
+}
+function makeDonorMap(entries, skinSlug) {
+  const map=new Map();
+  for (const e of entries) if (e.kind && e.slug===skinSlug) map.set(`${e.kind}|${e.pathClass}`,e);
+  return map;
+}
+function findDonor(map, kind, targetClass) {
+  for (const cls of donorClassOrder(targetClass)) {
+    const found=map.get(`${kind}|${cls}`);
+    if (found) return found;
+  }
+  return null;
+}
+function patchAssetBundle(cabBytes, skinSlug) {
+  const parsed=parseSerializedAssetBundle(cabBytes);
+  const donorMap=makeDonorMap(parsed.entries,skinSlug);
+  if (!findDonor(donorMap,'pet3p','normal') && !findDonor(donorMap,'pet3p','petpure') && !findDonor(donorMap,'pet3p','special')) {
+    throw new Error(`The selected 3D prefab was not found for ${skinLabel(skinSlug)}.`);
+  }
+  if (!findDonor(donorMap,'pet','normal') && !findDonor(donorMap,'pet','petpure') && !findDonor(donorMap,'pet','special')) {
+    throw new Error(`The matching pet prefab was not found for ${skinLabel(skinSlug)}.`);
+  }
+  const updated=[];
+  const missing=[];
+  const out=cabBytes.slice();
+  for (const target of parsed.entries) {
+    if (!target.kind) continue;
+    const donor=findDonor(donorMap,target.kind,target.pathClass);
+    if (!donor) { missing.push(target.key); continue; }
+    // AssetInfo is a fixed 20-byte structure: preloadIndex, preloadSize, fileID, pathID.
+    const donorStart=donor.infoOffset;
+    const targetStart=target.infoOffset;
+    ensureRange(donorStart,20,out.length,'donor AssetInfo');
+    ensureRange(targetStart,20,out.length,'target AssetInfo');
+    let differs=false;
+    for (let j=0;j<20;j++) if (out[targetStart+j]!==cabBytes[donorStart+j]) {differs=true;break;}
+    if (differs) {
+      out.set(cabBytes.subarray(donorStart,donorStart+20),targetStart);
+      updated.push({target:target.key,donor:donor.key,offset:targetStart});
+    }
+  }
+  if (missing.length) throw new Error(`No compatible prefab mapping was found for ${missing.length} entries; no file was exported.`);
+  return {cab:out,updated,entries:parsed.entries,version:parsed.version,unityVersion:parsed.unityVersion};
+}
+
+function u32be(n) {
+  const b=new Uint8Array(4); new DataView(b.buffer).setUint32(0,n>>>0,false); return b;
+}
+function u64be(n) {
+  const b=new Uint8Array(8); new DataView(b.buffer).setBigUint64(0,BigInt(n),false); return b;
+}
+function joinBytes(parts) {
+  const total=parts.reduce((sum,p)=>sum+p.length,0);
+  const out=new Uint8Array(total); let at=0;
+  for (const p of parts) { out.set(p,at); at+=p.length; }
+  return out;
+}
+function md5Bytes(bytes) {
+  const exact=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+  const hex=window.SparkMD5.ArrayBuffer.hash(exact);
+  const out=new Uint8Array(16);
+  for (let i=0;i<16;i++) out[i]=parseInt(hex.slice(i*2,i*2+2),16);
+  return out;
+}
+function cstringBytes(s) { return joinBytes([encoder.encode(s),new Uint8Array([0])]); }
+function packInfo(full,blocks,nodes) {
+  const parts=[md5Bytes(full),u32be(blocks.length)];
+  for (const b of blocks) {
+    const item=new Uint8Array(10); const dv=new DataView(item.buffer);
+    dv.setUint32(0,b.uncompressedSize,false); dv.setUint32(4,b.compressedSize,false); dv.setUint16(8,b.flags,false);
+    parts.push(item);
+  }
+  parts.push(u32be(nodes.length));
+  for (const n of nodes) {
+    const f=new Uint8Array(20); const dv=new DataView(f.buffer);
+    dv.setBigUint64(0,BigInt(n.offset),false); dv.setBigUint64(8,BigInt(n.size),false); dv.setUint32(16,n.flags,false);
+    parts.push(f,cstringBytes(n.path));
+  }
+  return joinBytes(parts);
+}
+function makeUnityFSHeader(bundle, infoCompressedSize, infoUncompressedSize, flags) {
+  const parts=[cstringBytes('UnityFS'),u32be(bundle.format),cstringBytes(bundle.playerVersion),cstringBytes(bundle.engineVersion)];
+  const sizeOffset=parts.reduce((n,p)=>n+p.length,0);
+  parts.push(new Uint8Array(8),u32be(infoCompressedSize),u32be(infoUncompressedSize),u32be(flags));
+  let head=joinBytes(parts);
+  if (bundle.format>=7) {
+    const aligned=align(head.length,16); const pad=new Uint8Array(aligned-head.length);
+    head=joinBytes([head,pad]);
+  }
+  return {head,sizeOffset};
+}
+function rebuildUnityFS(bundle, newFull) {
+  if (bundle.flags & 0x80) throw new Error('Cannot rebuild a block-info-at-end UnityFS bundle.');
+  const rebuiltBlocks=[];
+  for (const original of bundle.pieces) {
+    const raw=newFull.subarray(original.start,original.start+original.bytes.length);
+    const compressed=window.LZ4HC.compress(raw,{level:12});
+    let data=compressed;
+    let codec=3;
+    if (compressed.length >= raw.length) { data=raw; codec=0; }
+    rebuiltBlocks.push({uncompressedSize:raw.length,compressedSize:data.length,flags:(original.oldFlags & ~0x3f) | codec,data});
+  }
+  const blockInfo=packInfo(newFull,rebuiltBlocks,bundle.nodes);
+  let infoCompressed=window.LZ4HC.compress(blockInfo,{level:12});
+  let infoCodec=3;
+  if (infoCompressed.length >= blockInfo.length) { infoCompressed=blockInfo; infoCodec=0; }
+  const newHeaderFlags=(bundle.flags & ~0x3f) | infoCodec;
+  const {head,sizeOffset}=makeUnityFSHeader(bundle,infoCompressed.length,blockInfo.length,newHeaderFlags);
+  const parts=[head,infoCompressed];
+  let dataStart=head.length+infoCompressed.length;
+  if (bundle.flags & 0x200) {
+    const aligned=align(dataStart,16);
+    if (aligned>dataStart) parts.push(new Uint8Array(aligned-dataStart));
+  }
+  for (const b of rebuiltBlocks) parts.push(b.data);
+  let out=joinBytes(parts);
+  if (out.length > bundle.declaredSize) {
+    throw new Error(`The rebuilt compressed bundle is ${out.length-bundle.declaredSize} bytes larger than the original. Export cancelled to protect the exact-size requirement.`);
+  }
+  if (out.length < bundle.declaredSize) {
+    const padded=new Uint8Array(bundle.declaredSize);
+    padded.set(out,0);
+    out=padded;
+  }
+  new DataView(out.buffer,out.byteOffset,out.byteLength).setBigUint64(sizeOffset,BigInt(bundle.declaredSize),false);
+  return {bytes:out,rebuiltLength:parts.reduce((n,p)=>n+p.length,0),padded:out.length-parts.reduce((n,p)=>n+p.length,0)};
+}
+function sameBytes(a,b) {
+  if (a.length!==b.length) return false;
+  for (let i=0;i<a.length;i++) if (a[i]!==b[i]) return false;
+  return true;
+}
+function randomCode() {
+  const bytes=new Uint32Array(1); crypto.getRandomValues(bytes);
+  return String(bytes[0] % 900000 + 100000);
+}
+function safeDownload(blob,name) {
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=downloadUrl; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function loadPetRepository() {
+  setActivity('LOADING');
+  const response=await fetch('./pet-index.json',{cache:'no-store'});
+  if(!response.ok)throw new Error(`pet-index.json: HTTP ${response.status}`);
+  repositoryManifest=await response.json();
+  petCatalog=(repositoryManifest.pets||[]).map(p=>({
+    id:p.id,name:p.name,fileName:p.bundle,filePath:p.bundle,bundle:p.bundle,
+    bundleUrl:`./pet-bundles/skins/${encodeURIComponent(p.bundle)}`,
+    actionBundle:p.actionBundle,actionBundleUrl:`./pet-bundles/actions/${encodeURIComponent(p.actionBundle)}`,
+    size:p.size,variants:p.variants||[],unityVersion:p.unityVersion,
+    previewAssets:p.previewAssets||{},effectAssets:p.effectAssets||{},effectPresets:p.effectPresets||{},defaultSkin:p.defaultSkin||p.variants?.[0]
+  }));
+  const select=$('petSelect');select.innerHTML='<option value="">Pilih pet</option>';
+  for(const pet of petCatalog){const o=document.createElement('option');o.value=pet.id;o.textContent=pet.name;select.appendChild(o);}
+  select.disabled=false;
+  setActivity('READY');
+  select.value=petCatalog.some(p=>p.id==='001')?'001':(petCatalog[0]?.id||'');
+  if(select.value)updateSkinChoices();
+}
+
+function updateSkinChoices() {
+  clearPetPreview();
+  const id=$('petSelect').value;selectedPet=petCatalog.find(p=>p.id===id)||null;
+  const skinSelect=$('skinSelect');skinSelect.innerHTML='';
+  if(!selectedPet){skinSelect.innerHTML='<option value="">Pilih skin</option>';skinSelect.disabled=true;$('processButton').disabled=true;return;}
+  for(const slug of selectedPet.variants){const o=document.createElement('option');o.value=slug;o.textContent=skinLabel(slug);skinSelect.appendChild(o);}
+  skinSelect.disabled=false;
+  if(selectedPet.defaultSkin && selectedPet.variants.includes(selectedPet.defaultSkin))skinSelect.value=selectedPet.defaultSkin;
+  $('summaryPet').textContent=selectedPet.name;$('summarySkin').textContent=skinLabel(skinSelect.value);$('summarySize').textContent=formatBytes(selectedPet.size);
+  $('processButton').disabled=!skinSelect.value;
+  $('resultBadge').textContent='—';$('resultBadge').classList.remove('ready');
+  if(skinSelect.value)loadPetPreview(skinSelect.value);
+}
+
+async function processSelection() {
+  if (!selectedPet || !$('skinSelect').value) return;
+  const slug=$('skinSelect').value;
+  $('processButton').disabled=true;
+  $('downloadButton').disabled=true;
+  processedBlob=null;
+  setActivity('PROCESSING');
+  setProgress(3,'Reading selected pet bundle…');
+  try {
+    await ensureLibraries();
+    const bundleResponse=await fetch(selectedPet.bundleUrl,{cache:'no-store'});
+    if(!bundleResponse.ok)throw new Error(`Bundle repository HTTP ${bundleResponse.status}`);
+    const original=new Uint8Array(await bundleResponse.arrayBuffer());
+    if(original.length!==selectedPet.size)throw new Error(`Bundle size mismatch: expected ${selectedPet.size}, received ${original.length}.`);
+    const bundle=parseUnityFS(original);
+    setProgress(16,'Parsing Unity SerializedFile…');
+    const cabNode=bundle.nodes.find(n=>/^CAB-/i.test(n.path));
+    if (!cabNode) throw new Error('CAB node was not found in the selected bundle.');
+    const cabStart=Number(cabNode.offset),cabSize=Number(cabNode.size);
+    const originalCab=bundle.full.subarray(cabStart,cabStart+cabSize);
+    const patch=patchAssetBundle(originalCab,slug);
+    const modifiedFull=bundle.full.slice();
+    modifiedFull.set(patch.cab,cabStart);
+    setProgress(34,`Updated ${patch.updated.length} prefab mappings. Rebuilding UnityFS…`);
+    await new Promise(resolve=>setTimeout(resolve,25));
+    const rebuilt=rebuildUnityFS(bundle,modifiedFull);
+    setProgress(74,'Rechecking file size, UnityFS blocks, and prefab mappings…');
+    const checked=parseUnityFS(rebuilt.bytes);
+    if (rebuilt.bytes.length!==original.length) throw new Error('Exact file-size check failed.');
+    if (checked.declaredSize!==original.length) throw new Error('UnityFS header size check failed.');
+    if (!sameBytes(checked.full,modifiedFull)) throw new Error('Round-trip UnityFS data verification failed.');
+    const checkedCabNode=checked.nodes.find(n=>/^CAB-/i.test(n.path));
+    const checkedCab=checked.full.subarray(Number(checkedCabNode.offset),Number(checkedCabNode.offset+checkedCabNode.size));
+    const checkedAssets=parseSerializedAssetBundle(checkedCab);
+    const expected=makeDonorMap(patch.entries,slug);
+    const mismatch=[];
+    for (const target of checkedAssets.entries) {
+      if (!target.kind) continue;
+      const donor=findDonor(expected,target.kind,target.pathClass);
+      if (!donor) { mismatch.push(target.key); continue; }
+      const sourceInfo=originalCab.subarray(donor.infoOffset,donor.infoOffset+20);
+      const targetInfo=checkedCab.subarray(target.infoOffset,target.infoOffset+20);
+      if (!sameBytes(sourceInfo,targetInfo)) mismatch.push(target.key);
+    }
+    if (mismatch.length) throw new Error(`Prefab pointer verification failed for ${mismatch.length} entries.`);
+    const code=randomCode();
+    const outZip=new window.JSZip();
+    const top=`PETMOD-${code}`;
+    const zipPath=`${top}/${OUTER_PATH}${selectedPet.fileName}`;
+    outZip.file(zipPath,rebuilt.bytes,{binary:true,compression:'STORE'});
+    const readme=[
+      'PETMOD',
+      '',
+      `Pet: ${selectedPet.name} (${selectedPet.id})`,
+      `Skin: ${skinLabel(slug)}`,
+      `Original bundle: ${selectedPet.fileName}`,
+      `Bundle size: ${original.length} bytes`,
+      `Prefab mappings changed: ${patch.updated.length}`,
+      `Unity engine: ${bundle.engineVersion || patch.unityVersion}`,
+      '',
+      'INSTALL PATH:',
+      OUTER_PATH,
+      '',
+      'TECHNICAL NOTE:',
+      'The UnityFS container and AssetBundle m_Container references were rebuilt and checked in the browser.',
+      'The original file name and exact byte length are preserved.',
+      'The filename suffix matches the original bundle SHA-1. After changing the bundle bytes, that suffix is stale and no longer matches the new SHA-1.',
+      'If the game validates the filename digest or its fileinfo manifest, it may reject or ignore the modified bundle.',
+      'The game file has not been tested in Free Fire; runtime acceptance is not guaranteed.'
+    ].join('\n');
+    outZip.file(`${top}/README.txt`,readme);
+    setProgress(86,'Packing output ZIP…');
+    processedBlob=await outZip.generateAsync({type:'blob',compression:'STORE'},meta=>{
+      setProgress(86+Math.round(meta.percent*.14),`Packing ZIP… ${Math.round(meta.percent)}%`);
+    });
+    const outName=`${top}.zip`;
+    $('resultName').textContent=top;
+    $('resultMeta').textContent=`${selectedPet.name} · ${skinLabel(slug)} · ${formatBytes(rebuilt.bytes.length)} · ${patch.updated.length} mappings`;
+    $('resultBadge').textContent='STRUCTURE VERIFIED';
+    $('resultBadge').classList.add('ready');
+    $('downloadButton').disabled=false;
+    $('downloadButton').dataset.filename=outName;
+    $('outputPath').textContent=`${top}/${OUTER_PATH}`;
+    $('summarySkin').textContent=skinLabel(slug);
+    setProgress(100,'Completed. Exact byte length and structure verified.');
+    setActivity('VERIFIED');
+    log(`${selectedPet.name} / ${skinLabel(slug)} processed: ${patch.updated.length} prefab mappings, ${original.length.toLocaleString('id-ID')} bytes retained.`,'success');
+    log(`UnityFS round-trip check passed. ${rebuilt.padded.toLocaleString('id-ID')} padding bytes added outside declared data blocks.`,'success');
+    log('Output ZIP is ready. Runtime acceptance by Free Fire remains unverified.');
+  } catch (err) {
+    setActivity('PROCESS FAILED');
+    log(err?.message || 'Processing failed.','error');
+    $('resultBadge').textContent='PROCESS FAILED';
+    $('resultBadge').classList.remove('ready');
+  } finally {
+    $('processButton').disabled=!selectedPet || !$('skinSelect').value;
+  }
+}
+
+function init3D() {
+  const host=$('stage');
+  try {
+    scene3D=new THREE.Scene();
+    scene3D.background=new THREE.Color(0x0b0818);
+    scene3D.fog=new THREE.FogExp2(0x0b0818,0.0068);
+    camera3D=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,0.1,1800);
+    camera3D.position.set(-4.8,2.7,-6.4);
+    renderer3D=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer3D.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer3D.setSize(host.clientWidth,host.clientHeight);
+    renderer3D.outputColorSpace=THREE.SRGBColorSpace;
+    renderer3D.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer3D.toneMappingExposure=1.12;
+    renderer3D.shadowMap.enabled=true;
+    renderer3D.shadowMap.type=THREE.PCFSoftShadowMap;
+    host.insertBefore(renderer3D.domElement,host.firstChild);
+
+    const hemi=new THREE.HemisphereLight(0xcdbaff,0x151020,1.9); scene3D.add(hemi);
+    const key=new THREE.DirectionalLight(0xf0e9ff,3.1); key.position.set(5,9,-4); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.camera.left=-8; key.shadow.camera.right=8; key.shadow.camera.top=8; key.shadow.camera.bottom=-8; scene3D.add(key);
+    const rim=new THREE.DirectionalLight(0x77cddd,1.4); rim.position.set(-6,3,6); scene3D.add(rim);
+    const fill=new THREE.PointLight(0x8959d5,1.5,28); fill.position.set(0,2,-4); scene3D.add(fill);
+
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshPhysicalMaterial({color:0x211a31,roughness:.31,metalness:.19,clearcoat:.22,clearcoatRoughness:.46}));
+    floor.rotation.x=-Math.PI/2; floor.position.y=-.045; floor.receiveShadow=true; scene3D.add(floor);
+    const underGlow=new THREE.Mesh(new THREE.CircleGeometry(4.1,96),new THREE.MeshBasicMaterial({color:0x4f367d,transparent:true,opacity:.085,depthWrite:false}));
+    underGlow.rotation.x=-Math.PI/2; underGlow.position.y=-.035; scene3D.add(underGlow);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(2.6,2.63,128),new THREE.MeshBasicMaterial({color:0x9b77d6,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));
+    ring.rotation.x=-Math.PI/2; ring.position.y=-.025; scene3D.add(ring);
+    const horizon=new THREE.Mesh(new THREE.PlaneGeometry(900,85),new THREE.MeshBasicMaterial({color:0x171329,transparent:true,opacity:.36,depthWrite:false}));
+    horizon.position.set(0,9,-115); scene3D.add(horizon);
+
+    controls3D=new OrbitControls(camera3D,renderer3D.domElement);
+    controls3D.enableDamping=true; controls3D.dampingFactor=.055; controls3D.minDistance=2.4; controls3D.maxDistance=24; controls3D.maxPolarAngle=Math.PI*.49; controls3D.target.set(0,1,0);
+    const resize=()=>{
+      if (!renderer3D || !camera3D) return;
+      const w=host.clientWidth,h=host.clientHeight;
+      camera3D.aspect=w/h; camera3D.updateProjectionMatrix(); renderer3D.setSize(w,h);
+    };
+    window.addEventListener('resize',resize);
+    previewClock=new THREE.Clock();
+    const animate=()=>{rafId=requestAnimationFrame(animate);const dt=Math.min(.05,previewClock.getDelta());controls3D.update();if(animationMixer)animationMixer.update(dt);updateEffects(dt);renderer3D.render(scene3D,camera3D);};
+    animate();
+  } catch (err) {
+    $('stageState').textContent='WEBGL UNAVAILABLE';
+    $('stageMessage').querySelector('strong').textContent='3D VIEWER UNAVAILABLE';
+    $('stageMessage').querySelector('p').textContent='This browser could not initialize WebGL. The file processor can still be used.';
+    log(`3D viewer: ${err.message}`,'error');
+  }
+}
+
+function reset3DView() {
+  if (!camera3D || !controls3D) return;
+  camera3D.position.set(-4.8,2.7,-6.4); controls3D.target.set(0,1,0); controls3D.update();
+}
+function bindUI() {
+  $('petSelect').addEventListener('change',updateSkinChoices);
+  $('skinSelect').addEventListener('change',async()=>{
+    const value=$('skinSelect').value;$('summarySkin').textContent=value?skinLabel(value):'—';
+    $('processButton').disabled=!value||!selectedPet;$('resultBadge').textContent='—';$('resultBadge').classList.remove('ready');$('downloadButton').disabled=true;
+    if(value)await loadPetPreview(value);else clearPetPreview();
+  });
+  $('animationSelect').addEventListener('change',playSelectedAnimation);
+  $('processButton').addEventListener('click',processSelection);
+  $('downloadButton').addEventListener('click',()=>{if(processedBlob)safeDownload(processedBlob,$('downloadButton').dataset.filename||'PETMOD.zip');});
+  $('copyPath').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('outputPath').textContent);}catch{}});
+  $('resetView').addEventListener('click',reset3DView);
+}
+
+bindUI();
+init3D();
+loadPetRepository().catch(err=>{setActivity('REPOSITORY ERROR');$('stageState').textContent='REPOSITORY ERROR';$('petSelect').innerHTML='<option value="">Repo tidak termuat</option>';log(err.message,'error');});
+ensureLibraries().then(()=>setActivity('READY')).catch(err=>{setActivity('CODEC OFFLINE');log(err.message,'error');});
+
+  </script>
+</body>
+</html>

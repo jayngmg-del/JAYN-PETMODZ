@@ -1,0 +1,59 @@
+PETMOD REPOSITORY BUILD — STATUS
+Date: 2026-12-15
+
+REPOSITORY CONTENTS
+- Original skin bundles: 24 / 24
+- Original action bundles: 27 / 27
+- Shared bundles: 2 / 2
+- Total copied bundle files: 53
+- Byte-for-byte source archive comparison: 53 / 53 exact matches
+- Catalog pet entries: 24
+- UI framework: one index.html; CSS and JavaScript remain inline
+- Browser bundle upload control: removed
+- Browser-side Unity preview parser: removed
+- Bundle processor source: retained; reads selected original bundle from repository URL
+
+CAT / OCELOT PREVIEW
+- GLB: pet-assets/cat-ocelot/cat-ocelot.glb
+- Vertices: 1,763
+- Triangles: 2,615
+- UV0 entries: 1,763
+- Skin joints: 43
+- Nodes: 50
+- Animation clips: 13
+- Animation channels: 1,121
+- Texture: Cat_Ocelot_D, 512 x 512, embedded PNG
+- Effects: source ParticleSystem parameters from lobby and dance VFX prefabs; Three.js particles are an approximation
+
+PANTHER / CAPTAIN PREVIEW
+- GLB: pet-assets/panther-captain/panther-captain.glb
+- Vertices: 5,375
+- Triangles: 6,456
+- UV0 entries: 5,375
+- Skin joints: 31
+- Nodes: 38
+- Animation clips: 12
+- Animation channels: 1,089 mapped channels
+- Texture: Panther_Captain_D, 512 x 512, embedded PNG
+- Effects: source ParticleSystem parameters from diamond, eat, and showoff prefabs; Three.js particles are an approximation
+
+VALIDATION COMPLETED
+- JavaScript module syntax check: PASS
+- HTML parser check: PASS
+- DOM reference scan: no required visible UI ID missing; activity log is optional
+- Preview resource lifecycle: stale asynchronous GLB loads now dispose geometry, materials, and linked textures; duplicate GPU resource disposal is de-duplicated
+- GLB header/chunks/accessor/node/animation references: PASS
+- VTK glTF reader: Cat 1,763 points / 2,615 cells; Panther 5,375 points / 6,456 cells
+- Trimesh glTF load: Cat and Panther each load as one mesh with embedded texture visual
+- Offscreen VTK textured render: both Cat/Ocelot and Panther/Captain showed the actual source texture mapped onto the extracted model
+- Front-facing camera direction checked from textured source models; website camera and key/fill lights adjusted toward the pet front
+- Source archive bundle comparison: 53 / 53 exact byte matches
+- Manifest bundle file existence and file sizes: 24 / 24 skin and 24 / 24 linked action files present; shared files present
+
+NOT VERIFIED
+- Actual Three.js render in target Android browser: not run; this environment blocks external CDN requests in Chromium.
+- Android WebGL performance and animation playback: not run.
+- Full Unity VFX shader reproduction: not complete; particles are simulated from extracted parameters.
+- Preview conversion for the other 22 pet IDs / remaining skin variants: not complete; those selections show preview unavailable rather than a substitute model.
+- Game acceptance of exported mod bundle: not tested.
+- Public redistribution rights for source game assets: not documented in provided archive.

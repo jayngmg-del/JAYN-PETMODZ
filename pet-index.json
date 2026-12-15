@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "sourceArchive": "optionalpetres.zip",
+  "generated": "2026-12-15",
+  "pets": [
+    {
+      "id": "001",
+      "name": "Cat",
+      "bundle": "optionalab_petskin_001.HApHWEjpfhaZATgLLC37peTzLP8~3D",
+      "actionBundle": "optionalab_petaction_001.cVGUR8SFN6m2lqz~2FidHPd1u8eL8~3D",
+      "size": 1317205,
+      "variants": [
+        "cat_anniversary",
+        "cat_jumpsuit",
+        "cat_night",
+        "cat_ocelot",
+        "cat_tigercat"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {
+        "cat_ocelot": "./pet-assets/cat-ocelot/cat-ocelot.glb"
+      },
+      "defaultSkin": "cat_ocelot",
+      "effectAssets": {
+        "cat_ocelot": "./pet-assets/cat-ocelot/effects.json"
+      },
+      "effectPresets": {
+        "lobby": "vfx_pet_lobby.prefab",
+        "dance": "vfx_pet_cat_dance.prefab"
+      }
+    },
+    {
+      "id": "021",
+      "name": "Panther",
+      "bundle": "optionalab_petskin_021.o~2F6K8Y~2FFUcvTQiFasDrq0MWvev8~3D",
+      "actionBundle": "optionalab_petaction_021.JfJddYPVuay0Ozx7gnvEJqqqk20~3D",
+      "size": 1473460,
+      "variants": [
+        "panther_captain",
+        "panther_golden",
+        "panther_purple",
+        "panther_spine",
+        "panther_spirit",
+        "panther_winterfest2020"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {
+        "panther_captain": "./pet-assets/panther-captain/panther-captain.glb"
+      },
+      "defaultSkin": "panther_captain",
+      "effectAssets": {
+        "panther_captain": "./pet-assets/panther-captain/effects.json"
+      },
+      "effectPresets": {
+        "lobby": "vfx_pet_panther_diamond.prefab",
+        "eat": "vfx_pet_panther_eat.prefab",
+        "showoff": "vfx_pet_panther_showoff.prefab"
+      }
+    },
+    {
+      "id": "041",
+      "name": "Shiba",
+      "bundle": "optionalab_petskin_041.xV0pPX~2BLTD~2FoFe5vTYx7dpG4AtE~3D",
+      "actionBundle": "optionalab_petaction_041.fnJbK~2Fe~2FaNlO1eP7HRv2crCgxqo~3D",
+      "size": 1842768,
+      "variants": [
+        "shiba_earthdragon",
+        "shiba_electricdragon",
+        "shiba_greendragon",
+        "shiba_halloween",
+        "shiba_summer",
+        "shiba_sutorito",
+        "shiba_traprap"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "shiba_earthdragon"
+    },
+    {
+      "id": "051",
+      "name": "Fox",
+      "bundle": "optionalab_petskin_051.H4HnUQ3O6JBxjolwNROOYPXHeCo~3D",
+      "actionBundle": "optionalab_petaction_051.dQyzs3n4yys2J5PYUOw37HCpQo4~3D",
+      "size": 1867300,
+      "variants": [
+        "blackfox",
+        "bluefox",
+        "fox",
+        "fox_aurora",
+        "pinkfox",
+        "plaguefox",
+        "valentinefox"
+      ],
+      "unityVersion": "2018.4.12f1",
+      "previewAssets": {},
+      "defaultSkin": "blackfox"
+    },
+    {
+      "id": "061",
+      "name": "Robot",
+      "bundle": "optionalab_petskin_061.q0ztsCWwHhAxcNDyWG~2BN7B8b0jc~3D",
+      "actionBundle": "optionalab_petaction_061.4XRjRqxhBLqlENU6~2FYgpvinmkck~3D",
+      "size": 1211387,
+      "variants": [
+        "robot_death",
+        "robot_pharaoh",
+        "robot_spring",
+        "robot_trnazar",
+        "robot_vndrink",
+        "robot_winterfell"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "robot_death"
+    },
+    {
+      "id": "071",
+      "name": "Poring",
+      "bundle": "optionalab_petskin_071.mu1xKEHnnxy3fD~2FZ~2Fu736TJVvmk~3D",
+      "actionBundle": "optionalab_petaction_071.sJxUuytusfb~2BjVeMzrP~2Fk9u~2BfaI~3D",
+      "size": 442087,
+      "variants": [
+        "poring_angle",
+        "poring_chieftain",
+        "poring_pop"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "poring_angle"
+    },
+    {
+      "id": "081",
+      "name": "Otter",
+      "bundle": "optionalab_petskin_081.~2FUQCUvd3aVSf~2Fzz1fr48XIqfyGY~3D",
+      "actionBundle": "optionalab_petaction_081.pBxhBvoGHmYEc5b0MLn9V63ApyE~3D",
+      "size": 1409544,
+      "variants": [
+        "otter_grey",
+        "otter_jumpsuit",
+        "otter_pink",
+        "otter_purple",
+        "otter_winterfest21"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "otter_grey"
+    },
+    {
+      "id": "091",
+      "name": "Hawk",
+      "bundle": "optionalab_petskin_091.veaXmYEspx585Mdl~2FfeHOPWAStw~3D",
+      "actionBundle": "optionalab_petaction_091.IjzdMBxRbBrz7~2Bp3qswOsbKMWqM~3D",
+      "size": 1759575,
+      "variants": [
+        "cateam_hawk",
+        "fastbreaking22",
+        "firehawk",
+        "frosthawk",
+        "hawk_bdk",
+        "hawk_inkpainting",
+        "hoodedkillerhawk",
+        "mocomonthhawk",
+        "naturehawk"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "cateam_hawk"
+    },
+    {
+      "id": "101",
+      "name": "Penguin",
+      "bundle": "optionalab_petskin_101.p~2BxMVUtCq3iymHlGMQL3mUVQo0c~3D",
+      "actionBundle": "optionalab_petaction_101.cCSD8~2FYAldzucRczPY~2FDwEh3YLk~3D",
+      "size": 1517199,
+      "variants": [
+        "penguin_anniversary",
+        "penguin_boyband",
+        "penguin_cyber",
+        "penguin_evilrhythm",
+        "penguin_golden",
+        "penguin_valentine2021",
+        "penguin_winterfest21"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "penguin_anniversary"
+    },
+    {
+      "id": "111",
+      "name": "Raccoon",
+      "bundle": "optionalab_petskin_111.jKh7PIkSw~2BBQCI2okKB4LUZL14o~3D",
+      "actionBundle": "optionalab_petaction_111.4Zf5KQPO~2BPbpXoY61ul5ds4hRgY~3D",
+      "size": 1356443,
+      "variants": [
+        "raccoon_bright",
+        "raccoon_mech",
+        "raccoon_mo",
+        "raccoon_slime",
+        "raccoon_undead"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "raccoon_bright"
+    },
+    {
+      "id": "121",
+      "name": "Baboon",
+      "bundle": "optionalab_petskin_121.gBK2urtdXfWt47M9j8m5SlqW2TQ~3D",
+      "actionBundle": "optionalab_petaction_121.tVmPlv6M~2BJLqdq~2FU6lTK7gE4H38~3D",
+      "size": 1685512,
+      "variants": [
+        "baboon_frozen",
+        "baboon_hell",
+        "baboon_pure",
+        "baboon_sugarskull21"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "baboon_frozen"
+    },
+    {
+      "id": "131",
+      "name": "Dragon",
+      "bundle": "optionalab_petskin_131.lGUcfCo2ztyZJZYreBRrqd2gHR0~3D",
+      "actionBundle": "optionalab_petaction_131.iJ~2FGkynVRA8GnKsDIHwMSz8Yv9g~3D",
+      "size": 1498668,
+      "variants": [
+        "evildragon",
+        "foursymbolsdragon",
+        "goldendragon",
+        "purpledragon",
+        "supercardragon"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "evildragon"
+    },
+    {
+      "id": "141",
+      "name": "Alien",
+      "bundle": "optionalab_petskin_141.wgzR2vop7TppCIblADzXgFA3L98~3D",
+      "actionBundle": "optionalab_petaction_141.W3~2FWE9LytriN~2FSfC9Q94pcDZ7nY~3D",
+      "size": 1432836,
+      "variants": [
+        "alien_crystal",
+        "alien_digitaluniverse",
+        "alien_gamer",
+        "alien_hipster",
+        "alien_tightguy"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "alien_crystal"
+    },
+    {
+      "id": "151",
+      "name": "Duck",
+      "bundle": "optionalab_petskin_151.Mqdf0wlv3wyqhaC~2BlWLvUxA2oDg~3D",
+      "actionBundle": "optionalab_petaction_151.Llp0Fz7mYFaJPY4zTq5CYsLbv~2BY~3D",
+      "size": 1900976,
+      "variants": [
+        "duck_aprilfool26",
+        "duck_army",
+        "duck_black",
+        "duck_ffws03",
+        "duck_red",
+        "duck_reggaeton",
+        "duck_shiny",
+        "duck_sleepcoat",
+        "duck_winterfest22"
+      ],
+      "unityVersion": "2018.4.12f1",
+      "previewAssets": {},
+      "defaultSkin": "duck_aprilfool26"
+    },
+    {
+      "id": "161",
+      "name": "Tiger",
+      "bundle": "optionalab_petskin_161.1E9cvA~2Fw9yITC2JRBG02j4vczsA~3D",
+      "actionBundle": "optionalab_petaction_161.mzRA6LAk0pJuMkSwQ~2FWL7M7sdVs~3D",
+      "size": 1163301,
+      "variants": [
+        "brown_tiger",
+        "fire_tiger",
+        "tiger_bdfest",
+        "tiger_bis",
+        "white_tiger"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "brown_tiger"
+    },
+    {
+      "id": "171",
+      "name": "Rabbit",
+      "bundle": "optionalab_petskin_171.fasv9Nz0QJiPXrZPgaQXZyFI2ts~3D",
+      "actionBundle": "optionalab_petaction_171.xYvu0IOJ7nywj~2BGzVULtbReGD9Q~3D",
+      "size": 944042,
+      "variants": [
+        "rabbit_bullseye",
+        "rabbit_clown",
+        "rabbit_urban",
+        "rabbit_winterfest23"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "rabbit_bullseye"
+    },
+    {
+      "id": "181",
+      "name": "Yeti",
+      "bundle": "optionalab_petskin_181.OQ0sNyOsKo4CVH3W1ZwR1wvgjWo~3D",
+      "actionBundle": "optionalab_petaction_181.bsheJ1wCeXdtPwm5GHYDLIxHyMY~3D",
+      "size": 1738820,
+      "variants": [
+        "yeti_dreamland",
+        "yeti_green",
+        "yeti_newyear22",
+        "yeti_red",
+        "yeti_reggaeton"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "yeti_dreamland"
+    },
+    {
+      "id": "191",
+      "name": "Tortoise",
+      "bundle": "optionalab_petskin_191.ZYvMqy5JZNwpoLN2~2Fg04m9Xyi3w~3D",
+      "actionBundle": "optionalab_petaction_191.fq1sKk2QoXsUzRtitzMSyCBdoqU~3D",
+      "size": 1203790,
+      "variants": [
+        "tortoise_blue",
+        "tortoise_green",
+        "tortoise_red",
+        "tortoise_soccer22"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "tortoise_blue"
+    },
+    {
+      "id": "201",
+      "name": "Axolotl",
+      "bundle": "optionalab_petskin_201.rOH9jxVAdlUWjMXBwSzD~2B~2BeSg9U~3D",
+      "actionBundle": "optionalab_petaction_201.3zmuAhj0X6Dv0QUkK1jPJkWvM24~3D",
+      "size": 3016117,
+      "variants": [
+        "axolotl_festival_music",
+        "axolotl_grey",
+        "axolotl_griza",
+        "axolotl_pink",
+        "axolotl_waterfest24",
+        "axolotl_yellow",
+        "cateam_axolotl"
+      ],
+      "unityVersion": "2022.3.47f1",
+      "previewAssets": {},
+      "defaultSkin": "axolotl_festival_music"
+    },
+    {
+      "id": "211",
+      "name": "Surfshark",
+      "bundle": "optionalab_petskin_211.GlmBOi6LBx9pKWFa0DOUVJK9tTk~3D",
+      "actionBundle": "optionalab_petaction_211.Z4T1WPdkXPGS2UbvB0YEcPJiddM~3D",
+      "size": 1007501,
+      "variants": [
+        "surfshark_energy",
+        "surfshark_sea",
+        "surfshark_storm"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "surfshark_energy"
+    },
+    {
+      "id": "221",
+      "name": "Owl",
+      "bundle": "optionalab_petskin_221.UyXk2CEt5UCrDdGCQ1HiNEREEf0~3D",
+      "actionBundle": "optionalab_petaction_221.~2BhAhZ~2F3kYE0JpzMKu13yMSUTdt0~3D",
+      "size": 1438478,
+      "variants": [
+        "owl_fire",
+        "owl_night",
+        "owl_storm"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "owl_fire"
+    },
+    {
+      "id": "231",
+      "name": "Wolf",
+      "bundle": "optionalab_petskin_231.5C5OWeuGxuU2~2BvQtexGWN5~2Fs7ro~3D",
+      "actionBundle": "optionalab_petaction_231.tp~2BWLHBExqgVdo2kHUhBNz563HE~3D",
+      "size": 1714443,
+      "variants": [
+        "wolf_bloodmoon26",
+        "wolf_fire",
+        "wolf_scarlet",
+        "wolf_sugarskull22",
+        "wolf_winter"
+      ],
+      "unityVersion": "2022.3.47f1",
+      "previewAssets": {},
+      "defaultSkin": "wolf_bloodmoon26"
+    },
+    {
+      "id": "241",
+      "name": "Flying Creature",
+      "bundle": "optionalab_petskin_241.CLspVj84NW4GKrhcOdjrP5bArMg~3D",
+      "actionBundle": "optionalab_petaction_241.Nb9ml~2BRCivyQpNNLTXAgoNt9Cb0~3D",
+      "size": 2215796,
+      "variants": [
+        "flyingcreature_blue",
+        "flyingcreature_es",
+        "flyingcreature_fb23",
+        "flyingcreature_me",
+        "flyingcreature_orange",
+        "flyingcreature_purple"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "flyingcreature_blue"
+    },
+    {
+      "id": "261",
+      "name": "Pug",
+      "bundle": "optionalab_petskin_261.X8W6s8DwsHArjbod0QZefnWdrso~3D",
+      "actionBundle": "optionalab_petaction_261.q~2BMqezPi5wWv1MbnwM1zwpzpQko~3D",
+      "size": 1330808,
+      "variants": [
+        "pug_black",
+        "pug_green",
+        "pug_orange",
+        "pug_traphiphop22"
+      ],
+      "unityVersion": "2018.4.11f1",
+      "previewAssets": {},
+      "defaultSkin": "pug_black"
+    }
+  ],
+  "sharedBundles": [
+    "optionalpetres_commonab_shader.pcQM4hRGcVNi1PMKx55ajhhL5RM~3D",
+    "optionalpetres_commonab_texture_0.suOub6msdcD7NQXszAsBIyKiO~2Fc~3D"
+  ]
+}
