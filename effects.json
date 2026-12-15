@@ -1,0 +1,290 @@
+[
+  {
+    "prefab": "assets/resources/effects/vfx_pet_lobby.prefab",
+    "rootName": "VFX_Pet_lobby",
+    "systems": [
+      {
+        "name": "diamond_ground",
+        "path": "VFX_Pet_lobby/diamond_ground",
+        "position": {
+          "x": 0,
+          "y": 0.03299945592880249,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0.7071068286895752,
+          "y": 0,
+          "z": 0,
+          "w": 0.7071068286895752
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 2,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 20,
+        "rateMin": 10,
+        "lifetime": 1.600000023841858,
+        "speed": 0,
+        "size": 0.05000000074505806,
+        "color": {
+          "r": 0.9191176295280457,
+          "g": 0.9464502930641174,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 8,
+        "radius": 0.4000000059604645,
+        "angle": 90,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "2274512048727867513"
+      },
+      {
+        "name": "blingbling02 (1)",
+        "path": "VFX_Pet_lobby/diamond_ground/blingbling02 (1)",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -0.6000000238418579
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 1,
+        "looping": true,
+        "playOnAwake": true,
+        "rate": 0,
+        "rateMin": 10,
+        "lifetime": 0.699999988079071,
+        "speed": 0,
+        "size": 0.10000000149011612,
+        "color": {
+          "r": 0.75,
+          "g": 0.875862181186676,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 0.9716024398803711,
+          "b": 0.5882352590560913,
+          "a": 1
+        },
+        "shapeType": 8,
+        "radius": 0.20000000298023224,
+        "angle": 10,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "5791630058042334322"
+      },
+      {
+        "name": "diamond_big_up",
+        "path": "VFX_Pet_lobby/diamond_big_up",
+        "position": {
+          "x": 0,
+          "y": 0.1379999965429306,
+          "z": -0.050000011920928955
+        },
+        "rotation": {
+          "x": 0.7071068286895752,
+          "y": 0,
+          "z": 0,
+          "w": 0.7071068286895752
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 5,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 0,
+        "rateMin": 10,
+        "lifetime": 0.4000000059604645,
+        "speed": 4,
+        "size": 0.10000000149011612,
+        "color": {
+          "r": 0.9191176295280457,
+          "g": 0.9464502930641174,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 8,
+        "radius": 0.30000001192092896,
+        "angle": 90,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-1661242787539364676"
+      },
+      {
+        "name": "blingbling",
+        "path": "VFX_Pet_lobby/diamond_big_up/blingbling",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -0.7400000095367432
+        },
+        "rotation": {
+          "x": -0.7071068286895752,
+          "y": 0,
+          "z": 0,
+          "w": 0.7071068286895752
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 1,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 0,
+        "rateMin": 10,
+        "lifetime": 1.7999999523162842,
+        "speed": 1,
+        "size": 0.10000000149011612,
+        "color": {
+          "r": 0.4779411554336548,
+          "g": 0.7839756608009338,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 0.9716024398803711,
+          "b": 0.5882352590560913,
+          "a": 1
+        },
+        "shapeType": 0,
+        "radius": 0.009999999776482582,
+        "angle": 10,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-5683909685792261898"
+      }
+    ]
+  },
+  {
+    "prefab": "assets/resources/effects/vfx_pet_cat_dance.prefab",
+    "rootName": "VFX_Pet_Cat_Dance",
+    "systems": [
+      {
+        "name": "light",
+        "path": "VFX_Pet_Cat_Dance/light",
+        "position": {
+          "x": -0.0034574270248413086,
+          "y": 0.7480000257492065,
+          "z": -0.029999999329447746
+        },
+        "rotation": {
+          "x": 0.7071068286895752,
+          "y": 0,
+          "z": 0,
+          "w": 0.7071068286895752
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 7,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 5,
+        "rateMin": 10,
+        "lifetime": 0.5,
+        "speed": 0.009999999776482582,
+        "size": 0.4000000059604645,
+        "color": {
+          "r": 1,
+          "g": 0.21323531866073608,
+          "b": 0.21323531866073608,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 0.30882352590560913,
+          "g": 0.5995942950248718,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 0.15000000596046448,
+        "angle": 30,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-7719345075949477208"
+      },
+      {
+        "name": "spark",
+        "path": "VFX_Pet_Cat_Dance/spark",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": -0.7073376178741455,
+          "y": 0,
+          "z": 0,
+          "w": 0.7068758606910706
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 7,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 12,
+        "rateMin": 10,
+        "lifetime": 0.4000000059604645,
+        "speed": 4,
+        "size": 0.15000000596046448,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 0.30000001192092896,
+        "angle": 20,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "3179896811585595463"
+      }
+    ]
+  }
+]
