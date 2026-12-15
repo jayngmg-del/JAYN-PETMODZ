@@ -1,292 +1,155 @@
 {
-  "meshVerts": 1763,
-  "triangles": 2615,
-  "bones": 43,
-  "nodes": 50,
+  "meshVerts": 5375,
+  "triangles": 6456,
+  "bones": 31,
+  "nodes": 38,
   "texture": [
     512,
     512
   ],
   "animationReports": [
     {
-      "name": "Pet_Cat_Lobby02",
-      "duration": 2.566666841506958,
-      "channels": 135,
+      "name": "Pet_Panther_cheer",
+      "duration": 1.9000000953674316,
+      "channels": 93,
       "mappedTracks": {
-        "rotation": 45,
-        "position": 45,
-        "scale": 45
+        "rotation": 33,
+        "position": 30,
+        "scale": 30
       },
       "unmappedTracks": []
     },
     {
-      "name": "Pet_Cat_RushingJump",
+      "name": "Pet_Panther_show1",
+      "duration": 2.5333335399627686,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_Showoff",
+      "duration": 1.6000001430511475,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_Eat_W",
+      "duration": 1.6666667461395264,
+      "channels": 3,
+      "mappedTracks": {
+        "rotation": 1,
+        "position": 1,
+        "scale": 1
+      },
+      "unmappedTracks": [
+        "Bone_root/Bone_L",
+        "Bone_root/Bone_R"
+      ]
+    },
+    {
+      "name": "Pet_Panther_Eat",
+      "duration": 2.6666667461395264,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_Run",
+      "duration": 0.5666667222976685,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_Show2",
+      "duration": 3.2333335876464844,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_Idle",
+      "duration": 1.5333333015441895,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_Jump",
+      "duration": 1.3666666746139526,
+      "channels": 99,
+      "mappedTracks": {
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
+      },
+      "unmappedTracks": []
+    },
+    {
+      "name": "Pet_Panther_RushingJump",
       "duration": 0.9333333969116211,
-      "channels": 135,
+      "channels": 102,
       "mappedTracks": {
-        "rotation": 45,
-        "position": 45,
-        "scale": 45
+        "rotation": 34,
+        "position": 34,
+        "scale": 34
       },
       "unmappedTracks": [
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf/Bip01 L HorseLink/Bip01 L Foot/Bip01 L Toe0/Bip01 L Toe0Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf/Bip01 R HorseLink/Bip01 R Foot/Bip01 R Toe0/Bip01 R Toe0Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 HeadNub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Ponytail1/Bip01 Ponytail1Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Ponytail2/Bip01 Ponytail2Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Xtra01/Bip01 Xtra01Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Xtra01Opp/Bip01 Xtra01OppNub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Xtra02/Bip01 Xtra02Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Xtra02Opp/Bip01 Xtra02OppNub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 Head/Bip01 Xtra03/Bip01 Xtra03Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 L Clavicle/Bip01 L UpperArm/Bip01 L Forearm/Bip01 L Hand/Bip01 L Finger0/Bip01 L Finger01/Bip01 L Finger0Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Spine/Bip01 Spine1/Bip01 Spine2/Bip01 Neck/Bip01 R Clavicle/Bip01 R UpperArm/Bip01 R Forearm/Bip01 R Hand/Bip01 R Finger0/Bip01 R Finger01/Bip01 R Finger0Nub",
-        "Bone_root/Bip01/Bip01 Pelvis/Bip01 Tail/Bip01 Tail1/Bip01 Tail2/Bip01 Tail3/Bip01 TailNub",
+        "Bone_root 1",
         "Point001"
       ]
     },
     {
-      "name": "Pet_Cat_Showoff_Butterfly",
-      "duration": 6.333333492279053,
-      "channels": 0,
+      "name": "Pet_Panther_Lobby",
+      "duration": 3.1666667461395264,
+      "channels": 99,
       "mappedTracks": {
-        "rotation": 0,
-        "position": 0,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Butterfly_Root",
-        "Butterfly_Root/Point_L",
-        "Butterfly_Root/Point_R"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Cheer",
-      "duration": 1.4000000953674316,
-      "channels": 38,
-      "mappedTracks": {
-        "rotation": 35,
-        "position": 3,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_EatingFish",
-      "duration": 4.733333587646484,
-      "channels": 0,
-      "mappedTracks": {
-        "rotation": 0,
-        "position": 0,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Bone_Fish002",
-        "Bone_Fish002/Bone012",
-        "Bone_Fish002/Bone012/Bone013",
-        "Bone_Fish002/Bone015",
-        "Bone_Fish002/Bone015/Bone016",
-        "Bone_Fish002/Bone015/Bone016/Bone017",
-        "Bone_Fish003",
-        "Bone_Fish003/Bone019",
-        "Bone_Fish003/Bone019/Bone020",
-        "Bone_Fish003/Bone022",
-        "Bone_Fish003/Bone022/Bone023",
-        "Bone_Fish003/Bone022/Bone023/Bone024",
-        "Bone_Fish004",
-        "Bone_Fish004/Bone026",
-        "Bone_Fish004/Bone026/Bone027",
-        "Bone_Fish004/Bone029",
-        "Bone_Fish004/Bone029/Bone030",
-        "Bone_Fish004/Bone029/Bone030/Bone031",
-        "Bone_Fish005",
-        "Bone_Fish005/Bone033",
-        "Bone_Fish005/Bone033/Bone034",
-        "Bone_Fish005/Bone036",
-        "Bone_Fish005/Bone036/Bone037",
-        "Bone_Fish005/Bone036/Bone037/Bone038",
-        "Bone_Fish01",
-        "Bone_Fish01/Bone005",
-        "Bone_Fish01/Bone005/Bone006",
-        "Bone_Fish01/Bone008",
-        "Bone_Fish01/Bone008/Bone009",
-        "Bone_Fish01/Bone008/Bone009/Bone010"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Eat",
-      "duration": 4.733333587646484,
-      "channels": 0,
-      "mappedTracks": {
-        "rotation": 0,
-        "position": 0,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Bone_Fish002",
-        "Bone_Fish002/Bone012",
-        "Bone_Fish002/Bone012/Bone013",
-        "Bone_Fish002/Bone015",
-        "Bone_Fish002/Bone015/Bone016",
-        "Bone_Fish002/Bone015/Bone016/Bone017",
-        "Bone_Fish003",
-        "Bone_Fish003/Bone019",
-        "Bone_Fish003/Bone019/Bone020",
-        "Bone_Fish003/Bone022",
-        "Bone_Fish003/Bone022/Bone023",
-        "Bone_Fish003/Bone022/Bone023/Bone024",
-        "Bone_Fish004",
-        "Bone_Fish004/Bone026",
-        "Bone_Fish004/Bone026/Bone027",
-        "Bone_Fish004/Bone029",
-        "Bone_Fish004/Bone029/Bone030",
-        "Bone_Fish004/Bone029/Bone030/Bone031",
-        "Bone_Fish005",
-        "Bone_Fish005/Bone033",
-        "Bone_Fish005/Bone033/Bone034",
-        "Bone_Fish005/Bone036",
-        "Bone_Fish005/Bone036/Bone037",
-        "Bone_Fish005/Bone036/Bone037/Bone038",
-        "Bone_Fish01",
-        "Bone_Fish01/Bone005",
-        "Bone_Fish01/Bone005/Bone006",
-        "Bone_Fish01/Bone008",
-        "Bone_Fish01/Bone008/Bone009",
-        "Bone_Fish01/Bone008/Bone009/Bone010"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Casual",
-      "duration": 3.9333336353302,
-      "channels": 47,
-      "mappedTracks": {
-        "rotation": 43,
-        "position": 4,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Show",
-      "duration": 5.200000286102295,
-      "channels": 50,
-      "mappedTracks": {
-        "rotation": 44,
-        "position": 6,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Walk02",
-      "duration": 0.7000000476837158,
-      "channels": 135,
-      "mappedTracks": {
-        "rotation": 45,
-        "position": 45,
-        "scale": 45
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Jump",
-      "duration": 2.0333333015441895,
-      "channels": 135,
-      "mappedTracks": {
-        "rotation": 45,
-        "position": 45,
-        "scale": 45
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Run",
-      "duration": 0.4333333373069763,
-      "channels": 41,
-      "mappedTracks": {
-        "rotation": 38,
-        "position": 3,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Idle",
-      "duration": 4.0333333015441895,
-      "channels": 135,
-      "mappedTracks": {
-        "rotation": 45,
-        "position": 45,
-        "scale": 45
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
       },
       "unmappedTracks": []
     },
     {
-      "name": "Pet_Cat_EatingFish",
-      "duration": 4.733333587646484,
-      "channels": 45,
+      "name": "Pet_Panther_Walk",
+      "duration": 1.1666666269302368,
+      "channels": 99,
       "mappedTracks": {
-        "rotation": 41,
-        "position": 4,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Showoff",
-      "duration": 6.333333492279053,
-      "channels": 45,
-      "mappedTracks": {
-        "rotation": 40,
-        "position": 5,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Dance",
-      "duration": 7.1666669845581055,
-      "channels": 45,
-      "mappedTracks": {
-        "rotation": 40,
-        "position": 5,
-        "scale": 0
-      },
-      "unmappedTracks": [
-        "Point001"
-      ]
-    },
-    {
-      "name": "Pet_Cat_Scare",
-      "duration": 3.000000238418579,
-      "channels": 135,
-      "mappedTracks": {
-        "rotation": 45,
-        "position": 45,
-        "scale": 45
+        "rotation": 33,
+        "position": 33,
+        "scale": 33
       },
       "unmappedTracks": []
     }
   ],
-  "animationCount": 13,
-  "animationChannels": 1121,
-  "glbBytes": 1218940,
-  "textureName": "Cat_Ocelot_D",
-  "textureSize": 351078
+  "animationCount": 12,
+  "animationChannels": 1089,
+  "glbBytes": 1254588,
+  "textureName": "Panther_Captain_D",
+  "textureSize": 229097
 }

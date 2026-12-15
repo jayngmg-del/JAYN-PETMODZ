@@ -1,20 +1,66 @@
 [
   {
-    "prefab": "assets/resources/effects/vfx_pet_lobby.prefab",
-    "rootName": "VFX_Pet_lobby",
+    "prefab": "assets/resources/effects/vfx_pet/vfx_pet_panther_diamond.prefab",
+    "rootName": "VFX_Pet_Panther_Diamond",
     "systems": [
       {
-        "name": "diamond_ground",
-        "path": "VFX_Pet_lobby/diamond_ground",
+        "name": "Diamond",
+        "path": "VFX_Pet_Panther_Diamond/Panther_diamond_Rig_ani/Diamond/VFX/Diamond",
         "position": {
           "x": 0,
-          "y": 0.03299945592880249,
+          "y": 0,
           "z": 0
         },
         "rotation": {
-          "x": 0.7071068286895752,
+          "x": 0,
           "y": 0,
           "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 1,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 0,
+        "rateMin": 10,
+        "lifetime": 1.5,
+        "speed": 0.4000000059604645,
+        "size": 0.15000000596046448,
+        "color": {
+          "r": 0.4779411554336548,
+          "g": 0.7839756608009338,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 0,
+        "radius": 0.009999999776482582,
+        "angle": 25,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-971028410513543336"
+      },
+      {
+        "name": "diamond_ground (1)",
+        "path": "VFX_Pet_Panther_Diamond/diamond_ground (1)",
+        "position": {
+          "x": -0.2160000056028366,
+          "y": 0.020999999716877937,
+          "z": 0.3009999990463257
+        },
+        "rotation": {
+          "x": 0.7071068286895752,
+          "y": -2.5309308426813004e-8,
+          "z": 2.5309308426813004e-8,
           "w": 0.7071068286895752
         },
         "scale": {
@@ -47,11 +93,11 @@
         "angle": 90,
         "emissionEnabled": true,
         "initialEnabled": true,
-        "sourceId": "2274512048727867513"
+        "sourceId": "-1787470513310889343"
       },
       {
         "name": "blingbling02 (1)",
-        "path": "VFX_Pet_lobby/diamond_ground/blingbling02 (1)",
+        "path": "VFX_Pet_Panther_Diamond/diamond_ground (1)/blingbling02 (1)",
         "position": {
           "x": 0,
           "y": 0,
@@ -93,40 +139,46 @@
         "angle": 10,
         "emissionEnabled": true,
         "initialEnabled": true,
-        "sourceId": "5791630058042334322"
-      },
+        "sourceId": "9148142406668183416"
+      }
+    ]
+  },
+  {
+    "prefab": "assets/resources/effects/vfx_pet/vfx_pet_panther_eat.prefab",
+    "rootName": "VFX_Pet_Panther_EAT",
+    "systems": [
       {
-        "name": "diamond_big_up",
-        "path": "VFX_Pet_lobby/diamond_big_up",
+        "name": "glow (2)",
+        "path": "VFX_Pet_Panther_EAT/VFX/VFX_Pet_Panther_Eat_ani/mesh01/glow (2)",
         "position": {
-          "x": 0,
-          "y": 0.1379999965429306,
-          "z": -0.050000011920928955
+          "x": -0.12380000203847885,
+          "y": 0.006800000090152025,
+          "z": -0.0010999999940395355
         },
         "rotation": {
-          "x": 0.7071068286895752,
-          "y": 0,
-          "z": 0,
-          "w": 0.7071068286895752
+          "x": 0.49205008149147034,
+          "y": -0.510423481464386,
+          "z": -0.41911590099334717,
+          "w": 0.5671828985214233
         },
         "scale": {
           "x": 1,
           "y": 1,
           "z": 1
         },
-        "length": 5,
+        "length": 1.100000023841858,
         "looping": false,
         "playOnAwake": true,
-        "rate": 0,
+        "rate": 6,
         "rateMin": 10,
-        "lifetime": 0.4000000059604645,
-        "speed": 4,
-        "size": 0.10000000149011612,
+        "lifetime": 0.6000000238418579,
+        "speed": 0,
+        "size": 0.23000000417232513,
         "color": {
-          "r": 0.9191176295280457,
-          "g": 0.9464502930641174,
+          "r": 1,
+          "g": 1,
           "b": 1,
-          "a": 1
+          "a": 0.37254902720451355
         },
         "colorMin": {
           "r": 1,
@@ -134,26 +186,72 @@
           "b": 1,
           "a": 1
         },
-        "shapeType": 8,
-        "radius": 0.30000001192092896,
-        "angle": 90,
+        "shapeType": 4,
+        "radius": 0.019999999552965164,
+        "angle": 20,
         "emissionEnabled": true,
         "initialEnabled": true,
-        "sourceId": "-1661242787539364676"
+        "sourceId": "-9172691687417193516"
       },
       {
-        "name": "blingbling",
-        "path": "VFX_Pet_lobby/diamond_big_up/blingbling",
+        "name": "circle (1)",
+        "path": "VFX_Pet_Panther_EAT/VFX/VFX_Pet_Panther_Eat_ani/mesh01/glow (2)/circle (1)",
         "position": {
-          "x": 0,
-          "y": 0,
-          "z": -0.7400000095367432
+          "x": 0.008299999870359898,
+          "y": -0.011599999852478504,
+          "z": -0.006099999882280827
         },
         "rotation": {
-          "x": -0.7071068286895752,
-          "y": 0,
-          "z": 0,
-          "w": 0.7071068286895752
+          "x": 0.19988323748111725,
+          "y": -0.12845903635025024,
+          "z": -0.05130543187260628,
+          "w": -0.9700065851211548
+        },
+        "scale": {
+          "x": 0.7568370699882507,
+          "y": 0.6578647494316101,
+          "z": 0.665425181388855
+        },
+        "length": 1,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 5,
+        "rateMin": 10,
+        "lifetime": 0.20000000298023224,
+        "speed": 0,
+        "size": 0.029999999329447746,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.42800000309944153
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 1,
+        "angle": 25,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "405304975583773356"
+      },
+      {
+        "name": "glow (1)",
+        "path": "VFX_Pet_Panther_EAT/VFX/VFX_Pet_Panther_Eat_ani/glow (1)",
+        "position": {
+          "x": -0.23600000143051147,
+          "y": 0.4309999942779541,
+          "z": 0.09700000286102295
+        },
+        "rotation": {
+          "x": 0.25405409932136536,
+          "y": 0.5168435573577881,
+          "z": -0.26716965436935425,
+          "w": 0.772625207901001
         },
         "scale": {
           "x": 1,
@@ -163,112 +261,296 @@
         "length": 1,
         "looping": false,
         "playOnAwake": true,
-        "rate": 0,
+        "rate": 6,
         "rateMin": 10,
-        "lifetime": 1.7999999523162842,
-        "speed": 1,
-        "size": 0.10000000149011612,
+        "lifetime": 1,
+        "speed": 0.10000000149011612,
+        "size": 0.30000001192092896,
         "color": {
-          "r": 0.4779411554336548,
-          "g": 0.7839756608009338,
+          "r": 1,
+          "g": 1,
           "b": 1,
-          "a": 1
+          "a": 0.37254902720451355
         },
         "colorMin": {
           "r": 1,
-          "g": 0.9716024398803711,
-          "b": 0.5882352590560913,
+          "g": 1,
+          "b": 1,
           "a": 1
         },
-        "shapeType": 0,
-        "radius": 0.009999999776482582,
-        "angle": 10,
+        "shapeType": 4,
+        "radius": 0.019999999552965164,
+        "angle": 20,
         "emissionEnabled": true,
         "initialEnabled": true,
-        "sourceId": "-5683909685792261898"
-      }
-    ]
-  },
-  {
-    "prefab": "assets/resources/effects/vfx_pet_cat_dance.prefab",
-    "rootName": "VFX_Pet_Cat_Dance",
-    "systems": [
+        "sourceId": "3028982244630528221"
+      },
       {
-        "name": "light",
-        "path": "VFX_Pet_Cat_Dance/light",
+        "name": "glow (3)",
+        "path": "VFX_Pet_Panther_EAT/VFX/VFX_Pet_Panther_Eat_ani02/mesh02/glow (3)",
         "position": {
-          "x": -0.0034574270248413086,
-          "y": 0.7480000257492065,
-          "z": -0.029999999329447746
+          "x": -0.12620000541210175,
+          "y": 0,
+          "z": 0
         },
         "rotation": {
-          "x": 0.7071068286895752,
+          "x": 0,
           "y": 0,
           "z": 0,
-          "w": 0.7071068286895752
+          "w": 1
         },
         "scale": {
           "x": 1,
           "y": 1,
           "z": 1
         },
-        "length": 7,
+        "length": 1.100000023841858,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 6,
+        "rateMin": 10,
+        "lifetime": 0.6000000238418579,
+        "speed": 0,
+        "size": 0.23000000417232513,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.37254902720451355
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 0.019999999552965164,
+        "angle": 20,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-7345024860520750512"
+      },
+      {
+        "name": "circle (2)",
+        "path": "VFX_Pet_Panther_EAT/VFX/VFX_Pet_Panther_Eat_ani02/mesh02/glow (3)/circle (2)",
+        "position": {
+          "x": 0.007199999876320362,
+          "y": -0.019200000911951065,
+          "z": 0.010300000198185444
+        },
+        "rotation": {
+          "x": 0.3466702997684479,
+          "y": 0.17280352115631104,
+          "z": 0.00662318617105484,
+          "w": 0.9219082593917847
+        },
+        "scale": {
+          "x": 0.7568371295928955,
+          "y": 0.6578646898269653,
+          "z": 0.665425181388855
+        },
+        "length": 1,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 5,
+        "rateMin": 10,
+        "lifetime": 0.20000000298023224,
+        "speed": 0,
+        "size": 0.029999999329447746,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.42800000309944153
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 1,
+        "angle": 25,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "6099481330581372330"
+      },
+      {
+        "name": "glow (2)",
+        "path": "VFX_Pet_Panther_EAT/VFX/VFX_Pet_Panther_Eat_ani02/glow (2)",
+        "position": {
+          "x": -0.0010000000474974513,
+          "y": 0.0020000000949949026,
+          "z": 0.004000000189989805
+        },
+        "rotation": {
+          "x": 0.6148691773414612,
+          "y": -0.07269390672445297,
+          "z": -0.7812578678131104,
+          "w": 0.07929480820894241
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 1,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 6,
+        "rateMin": 10,
+        "lifetime": 1,
+        "speed": 0.10000000149011612,
+        "size": 0.30000001192092896,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.37254902720451355
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 0.019999999552965164,
+        "angle": 20,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-3803201639152116504"
+      }
+    ]
+  },
+  {
+    "prefab": "assets/resources/effects/vfx_pet/vfx_pet_panther_showoff.prefab",
+    "rootName": "VFX_Pet_Panther_Showoff",
+    "systems": [
+      {
+        "name": "glow (1)",
+        "path": "VFX_Pet_Panther_Showoff/glow (1)",
+        "position": {
+          "x": 0.003439737018197775,
+          "y": 0.24300000071525574,
+          "z": 0.4350000023841858
+        },
+        "rotation": {
+          "x": -0.04311095178127289,
+          "y": -0.007088106591254473,
+          "z": -0.012828296981751919,
+          "w": 0.9989628195762634
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 0.800000011920929,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 10,
+        "rateMin": 10,
+        "lifetime": 0.30000001192092896,
+        "speed": 1,
+        "size": 0.07999999821186066,
+        "color": {
+          "r": 0.6695501804351807,
+          "g": 0.7309044599533081,
+          "b": 0.9485294222831726,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 4,
+        "radius": 0.019999999552965164,
+        "angle": 35,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-8514300389369656344"
+      },
+      {
+        "name": "smoke (1)",
+        "path": "VFX_Pet_Panther_Showoff/glow (1)/smoke (1)",
+        "position": {
+          "x": 0,
+          "y": -0.006000000052154064,
+          "z": -0.01899999938905239
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -1.1641532182693481e-10,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 0.800000011920929,
         "looping": false,
         "playOnAwake": true,
         "rate": 5,
         "rateMin": 10,
         "lifetime": 0.5,
-        "speed": 0.009999999776482582,
+        "speed": 1,
         "size": 0.4000000059604645,
         "color": {
-          "r": 1,
-          "g": 0.21323531866073608,
-          "b": 0.21323531866073608,
-          "a": 1
+          "r": 0.7867647409439087,
+          "g": 0.8588235378265381,
+          "b": 1,
+          "a": 0.4970000088214874
         },
         "colorMin": {
-          "r": 0.30882352590560913,
-          "g": 0.5995942950248718,
+          "r": 1,
+          "g": 1,
           "b": 1,
           "a": 1
         },
         "shapeType": 4,
-        "radius": 0.15000000596046448,
-        "angle": 30,
+        "radius": 0.009999999776482582,
+        "angle": 25,
         "emissionEnabled": true,
         "initialEnabled": true,
-        "sourceId": "-7719345075949477208"
+        "sourceId": "8756638173225884049"
       },
       {
-        "name": "spark",
-        "path": "VFX_Pet_Cat_Dance/spark",
+        "name": "circle02 (1)",
+        "path": "VFX_Pet_Panther_Showoff/glow (1)/circle02 (1)",
         "position": {
           "x": 0,
           "y": 0,
-          "z": 0
+          "z": -0.012000000104308128
         },
         "rotation": {
-          "x": -0.7073376178741455,
+          "x": 0,
           "y": 0,
-          "z": 0,
-          "w": 0.7068758606910706
+          "z": -1.1641532182693481e-10,
+          "w": 1
         },
         "scale": {
           "x": 1,
           "y": 1,
           "z": 1
         },
-        "length": 7,
+        "length": 0.8999999761581421,
         "looping": false,
         "playOnAwake": true,
-        "rate": 12,
+        "rate": 3,
         "rateMin": 10,
-        "lifetime": 0.4000000059604645,
-        "speed": 4,
-        "size": 0.15000000596046448,
+        "lifetime": 0.10000000149011612,
+        "speed": 1.5,
+        "size": 0.20000000298023224,
         "color": {
-          "r": 1,
-          "g": 1,
+          "r": 0.6470588445663452,
+          "g": 0.6494928598403931,
           "b": 1,
           "a": 1
         },
@@ -279,11 +561,103 @@
           "a": 1
         },
         "shapeType": 4,
-        "radius": 0.30000001192092896,
-        "angle": 20,
+        "radius": 0.009999999776482582,
+        "angle": 5,
         "emissionEnabled": true,
         "initialEnabled": true,
-        "sourceId": "3179896811585595463"
+        "sourceId": "5185850384883275708"
+      },
+      {
+        "name": "thunder_body",
+        "path": "VFX_Pet_Panther_Showoff/glow (1)/thunder_body",
+        "position": {
+          "x": -0.004000000189989805,
+          "y": -0.2529999911785126,
+          "z": -0.41499999165534973
+        },
+        "rotation": {
+          "x": 0.7071068286895752,
+          "y": 0,
+          "z": 0,
+          "w": -0.7071068286895752
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 0.8999999761581421,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 10,
+        "rateMin": 10,
+        "lifetime": 0.10000000149011612,
+        "speed": 0.20000000298023224,
+        "size": 0.30000001192092896,
+        "color": {
+          "r": 0.6691176891326904,
+          "g": 0.7809330821037292,
+          "b": 1,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 0.5821258425712585,
+          "g": 0.6127945184707642,
+          "b": 0.8161764740943909,
+          "a": 1
+        },
+        "shapeType": 6,
+        "radius": 0.10000000149011612,
+        "angle": 5,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "8634029447905660480"
+      },
+      {
+        "name": "thunder",
+        "path": "VFX_Pet_Panther_Showoff/glow (1)/thunder",
+        "position": {
+          "x": 0.00029803626239299774,
+          "y": -0.001325183897279203,
+          "z": 0.021857835352420807
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -1.1641532182693481e-10,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "length": 0.8999999761581421,
+        "looping": false,
+        "playOnAwake": true,
+        "rate": 5,
+        "rateMin": 10,
+        "lifetime": 0.10000000149011612,
+        "speed": 0.05000000074505806,
+        "size": 0.15000000596046448,
+        "color": {
+          "r": 0.5804498195648193,
+          "g": 0.6743407845497131,
+          "b": 0.8970588445663452,
+          "a": 1
+        },
+        "colorMin": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "shapeType": 0,
+        "radius": 0.07999999821186066,
+        "angle": 5,
+        "emissionEnabled": true,
+        "initialEnabled": true,
+        "sourceId": "-784699961372179735"
       }
     ]
   }
